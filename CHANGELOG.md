@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.63.0](https://github.com/hoobio/hoobi-design/compare/v0.62.0...v0.63.0) (2026-11-29)
+
+
+### Features
+
+* ✨ Single-select Combobox takes clearable: a clear button in the field empties the choice ([6709651](https://github.com/hoobio/hoobi-design/commit/6709651a22f2d664088325bbe44b551768f2b95e))
+
 ## [0.62.0](https://github.com/hoobio/hoobi-design/compare/v0.61.0...v0.62.0) (2026-11-29)
 
 
