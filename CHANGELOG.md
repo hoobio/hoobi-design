@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.0](https://github.com/hoobio/hoobi-design/compare/v0.61.0...v0.62.0) (2026-11-29)
+
+
+### Features
+
+* ✨ Combobox options take a labelNode drawn in the row, and filter runs on an empty query so an external filter narrows the list ([315d32c](https://github.com/hoobio/hoobi-design/commit/315d32cbe23537aca436b2530b79368a587346c6))
+
 ## [0.61.0](https://github.com/hoobio/hoobi-design/compare/v0.60.0...v0.61.0) (2026-11-29)
 
 
