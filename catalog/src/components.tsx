@@ -1831,6 +1831,7 @@ const MEMBERS: (ComboboxOption & { role: string })[] = Array.from({ length: 600 
 
 export function ComboboxPage() {
   const [one, setOne] = useState<string | undefined>(undefined);
+  const [cleared, setCleared] = useState<string | undefined>('2');
   const [many, setMany] = useState<string[]>(['0', '4']);
   const [role, setRole] = useState('all');
   const [query, setQuery] = useState('');
@@ -1841,7 +1842,7 @@ export function ComboboxPage() {
       <Import names="Combobox, type ComboboxOption" />
       <Demo
         title="Single choice"
-        note="A text field that filters as you type. Options have a leading slot, a label, a description and a trailing slot; disabled options are shown mute and skipped. Focus stays in the field: Up, Down, Home and End move, Enter picks, Escape closes. The list caps at about seven 48px rows and scrolls inside an acrylic flyout that flips above the field when there is no room below. A long list mounts 50 rows and loads more as it scrolls."
+        note="A text field that filters as you type. Options have a leading slot, a label, a description and a trailing slot; disabled options are shown mute and skipped. Focus stays in the field: Up, Down, Home and End move, Enter picks, Escape closes. With clearable, a clear button in the field empties the choice and returns focus to the field. The list caps at about seven 48px rows and scrolls inside an acrylic flyout that flips above the field when there is no room below. A long list mounts 50 rows and loads more as it scrolls."
         stack
         code={`<Combobox
   label="Guild member"
@@ -1860,6 +1861,15 @@ export function ComboboxPage() {
           value={one}
           onChange={setOne}
           empty="No member matches."
+        />
+        <Combobox
+          label="Clearable"
+          className="w-96 max-w-full"
+          placeholder="Search by name"
+          options={MEMBERS}
+          value={cleared}
+          onChange={setCleared}
+          clearable
         />
         <Combobox
           label="Disabled"
@@ -1933,6 +1943,12 @@ export function ComboboxPage() {
           ],
           ['value', 'string | undefined, or string[] with multiple', '', 'The selection.'],
           ['onChange', '(value) => void', '', 'The picked value, or the new array with multiple.'],
+          [
+            'clearable',
+            'boolean',
+            'false',
+            'Single choice only: a clear button in the field while a value is set. It calls onChange with an empty string.',
+          ],
           [
             'multiple',
             'boolean',

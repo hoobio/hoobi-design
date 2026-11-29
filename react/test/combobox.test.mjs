@@ -29,6 +29,16 @@ test('the closed field is a collapsed text combobox showing the selected label',
   assert.doesNotMatch(out, /role="listbox"/);
 });
 
+test('clearable draws a clear button only while a single value is set', () => {
+  const clear = /<button[^>]*type="button"[^>]*aria-label="Clear"/;
+  assert.match(html({ value: 'thrall', clearable: true }), clear);
+  assert.match(html({ value: 'unknown-id', clearable: true }), clear);
+  assert.doesNotMatch(html({ value: undefined, clearable: true }), clear);
+  assert.doesNotMatch(html({ value: '', clearable: true }), clear);
+  assert.doesNotMatch(html({ value: 'thrall' }), clear);
+  assert.doesNotMatch(html({ value: 'thrall', clearable: true, disabled: true }), clear);
+});
+
 test('multiple mode shows the selected labels and a count', () => {
   const out = html({ multiple: true, value: ['brox', 'thrall'] });
   assert.match(out, /value="Brox, Thrall"/);

@@ -13,7 +13,7 @@ import { edgeOption, stepOption } from './ColumnSelect.js';
 import { cx } from './cx.js';
 import { FieldLabel } from './FieldLabel.js';
 import { FLYOUT_RESET, placePanel, raiseFlyout } from './flyout.js';
-import { CheckIcon, ChevronIcon, SearchIcon } from './icons.js';
+import { CheckIcon, ChevronIcon, DismissIcon, SearchIcon } from './icons.js';
 
 export interface ComboboxOption {
   value: string;
@@ -57,6 +57,8 @@ export interface ComboboxSingleProps extends ComboboxBaseProps {
   multiple?: false;
   value: string | undefined;
   onChange: (value: string) => void;
+  /** A clear button in the field while a value is set; it calls onChange with an empty string. */
+  clearable?: boolean;
 }
 
 export interface ComboboxMultipleProps extends ComboboxBaseProps {
@@ -132,6 +134,8 @@ export function Combobox(props: ComboboxProps) {
       : [props.value];
   const isSelected = (option: ComboboxOption) => selectedValues.includes(option.value);
   const selectedLabels = options.filter(isSelected).map((option) => option.label);
+  const showClear =
+    !props.multiple && props.clearable === true && !disabled && !!props.value;
 
   const shownKey = shown.map((option) => option.value).join('\0');
   const [seenKey, setSeenKey] = useState(shownKey);
@@ -286,7 +290,7 @@ export function Combobox(props: ComboboxProps) {
           onKeyDown={onKeyDown}
           className={cx(
             'h-8 w-full min-w-0 truncate rounded-control pl-8 text-body text-text placeholder:text-text-mute disabled:opacity-50',
-            props.multiple && selectedValues.length > 0 ? 'pr-14' : 'pr-8',
+            (props.multiple && selectedValues.length > 0) || showClear ? 'pr-14' : 'pr-8',
             error ? 'bg-danger/15' : 'bg-chip',
           )}
         />
@@ -295,6 +299,20 @@ export function Combobox(props: ComboboxProps) {
             <Badge tone="accent" size="md">
               {selectedValues.length}
             </Badge>
+          ) : null}
+          {showClear ? (
+            <button
+              type="button"
+              aria-label="Clear"
+              onClick={() => {
+                close();
+                props.onChange('');
+                inputRef.current?.focus();
+              }}
+              className="pointer-events-auto flex size-5 items-center justify-center rounded-control border-0 bg-transparent p-0 text-text-dim hover:text-text"
+            >
+              <DismissIcon className="size-4" />
+            </button>
           ) : null}
           <ChevronIcon
             aria-hidden
