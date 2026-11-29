@@ -19,6 +19,8 @@ export interface ComboboxOption {
   value: string;
   /** Shown in the field once picked, and what the default filter matches. */
   label: string;
+  /** Drawn in the row in place of the label text: a coloured or decorated name. */
+  labelNode?: ReactNode;
   description?: ReactNode;
   /** Before the label: an avatar, an icon. */
   leading?: ReactNode;
@@ -40,7 +42,7 @@ interface ComboboxBaseProps {
   /** Controlled query: pass with onQueryChange, or leave unset and the field holds it. */
   query?: string;
   onQueryChange?: (query: string) => void;
-  /** Whether an option matches the query. Default: the label contains it, ignoring case. */
+  /** Whether an option matches the query, called for every option even when the query is empty. Default: the label contains it, ignoring case. */
   filter?: (option: ComboboxOption, query: string) => boolean;
   /** Above the list inside the flyout: filter chips, a segmented control. */
   filters?: ReactNode;
@@ -79,7 +81,7 @@ export function filterOptions(
   query: string,
   filter: (option: ComboboxOption, query: string) => boolean = matchLabel,
 ): ComboboxOption[] {
-  return query.trim() === '' ? options : options.filter((option) => filter(option, query));
+  return options.filter((option) => filter(option, query));
 }
 
 /** How many leading rows are mounted: the loaded pages, stretched to reach the active row. */
@@ -414,7 +416,7 @@ export function ComboboxRow({
       ) : null}
       {option.leading ? <span className="flex shrink-0 items-center">{option.leading}</span> : null}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate">{option.label}</span>
+        <span className="truncate">{option.labelNode ?? option.label}</span>
         {option.description ? (
           <span className="truncate text-caption text-text-dim">{option.description}</span>
         ) : null}

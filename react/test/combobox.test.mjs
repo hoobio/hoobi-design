@@ -48,6 +48,40 @@ test('the default filter matches the label, ignoring case, and an empty query ke
   );
 });
 
+test('a custom filter runs on an empty query', () => {
+  const seen = [];
+  const onlyOfficers = (o, q) => {
+    seen.push(q);
+    return o.description === 'Officer';
+  };
+  assert.deepEqual(
+    filterOptions(options, '', onlyOfficers).map((o) => o.value),
+    ['thrall'],
+  );
+  assert.equal(seen.length, 3);
+});
+
+test('a row draws labelNode in place of the label text', () => {
+  const row = (option) =>
+    renderToStaticMarkup(
+      createElement(ComboboxRow, {
+        id: 'r',
+        option,
+        index: 0,
+        total: 1,
+        active: false,
+        selected: false,
+        multiple: false,
+        onHover() {},
+        onPick() {},
+      }),
+    );
+  const out = row({ value: 'a', label: 'Plain', labelNode: createElement('b', null, 'Fancy') });
+  assert.match(out, /<b>Fancy<\/b>/);
+  assert.doesNotMatch(out, /Plain/);
+  assert.match(row({ value: 'a', label: 'Plain' }), />Plain</);
+});
+
 test('a long list mounts one page of rows, stretched only to reach the active row', () => {
   assert.equal(renderedCount(1000, COMBOBOX_PAGE, 0), COMBOBOX_PAGE);
   assert.equal(renderedCount(1000, COMBOBOX_PAGE, 120), 121);
