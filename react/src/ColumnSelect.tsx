@@ -39,14 +39,16 @@ export interface ColumnSelectProps {
 
 const TYPEAHEAD_MS = 500;
 
-export function stepOption(options: ColumnSelectOption[], from: number, step: 1 | -1): number {
+type Disableable = readonly { disabled?: boolean }[];
+
+export function stepOption(options: Disableable, from: number, step: 1 | -1): number {
   for (let i = from + step; i >= 0 && i < options.length; i += step) {
     if (!options[i]?.disabled) return i;
   }
   return from;
 }
 
-export function edgeOption(options: ColumnSelectOption[], end: boolean): number {
+export function edgeOption(options: Disableable, end: boolean): number {
   return end ? stepOption(options, options.length, -1) : stepOption(options, -1, 1);
 }
 

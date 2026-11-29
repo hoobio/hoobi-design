@@ -36,6 +36,7 @@ import {
   CodeBlockPage,
   ColorPickerPage,
   ColumnSelectPage,
+  ComboboxPage,
   ConfirmButtonPage,
   CxPage,
   DeltaPage,
@@ -338,6 +339,13 @@ export const PAGES: Page[] = [
     title: 'ColumnSelect',
     caption: 'A single choice whose options show aligned label, detail and trailing columns.',
     render: () => <ColumnSelectPage />,
+  },
+  {
+    id: 'combobox',
+    group: 'Inputs',
+    title: 'Combobox',
+    caption: 'A searchable choice of one or several options, filtered as you type.',
+    render: () => <ComboboxPage />,
   },
   {
     id: 'modal',

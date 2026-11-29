@@ -15,6 +15,8 @@ import {
   ColorPicker,
   ColumnSelect,
   type ColumnSelectOption,
+  Combobox,
+  type ComboboxOption,
   ConfirmButton,
   Delta,
   DescriptionList,
@@ -1801,6 +1803,163 @@ export function ColumnSelectPage() {
           ['placeholder', 'string', '', 'Trigger text while nothing is selected.'],
           ['maxHeight', 'number | string', '24rem', 'Tallest the list grows before it scrolls.'],
           ['className', 'string', '', 'Applied to the wrapper, not the trigger.'],
+        ]}
+      />
+    </>
+  );
+}
+
+const PEOPLE_NAMES = ['Brox', 'Jaina', 'Kargath', 'Sylvanas', 'Thrall', 'Thura', 'Uther', 'Velen'];
+const PEOPLE_ROLES = ['Officer', 'Raider', 'Trial'];
+const MEMBERS: (ComboboxOption & { role: string })[] = Array.from({ length: 600 }, (_, i) => {
+  const name = `${PEOPLE_NAMES[i % PEOPLE_NAMES.length] ?? ''}${i < PEOPLE_NAMES.length ? '' : ` ${String(Math.floor(i / PEOPLE_NAMES.length))}`}`;
+  const role = PEOPLE_ROLES[i % PEOPLE_ROLES.length] ?? '';
+  return {
+    value: String(i),
+    label: name,
+    role,
+    description: `${role} · character ${String(i + 1)}`,
+    leading: (
+      <span className="flex size-8 items-center justify-center rounded-full bg-chip text-caption font-semibold text-text-dim">
+        {name.charAt(0)}
+      </span>
+    ),
+    disabled: i % 11 === 3,
+    trailing: i % 11 === 3 ? 'Already added' : undefined,
+  };
+});
+
+export function ComboboxPage() {
+  const [one, setOne] = useState<string | undefined>(undefined);
+  const [many, setMany] = useState<string[]>(['0', '4']);
+  const [role, setRole] = useState('all');
+  const [query, setQuery] = useState('');
+  const inRole = MEMBERS.filter((p) => role === 'all' || p.role === role);
+  const matching = inRole.filter((p) => p.label.toLowerCase().includes(query.trim().toLowerCase()));
+  return (
+    <>
+      <Import names="Combobox, type ComboboxOption" />
+      <Demo
+        title="Single choice"
+        note="A text field that filters as you type. Options have a leading slot, a label, a description and a trailing slot; disabled options are shown mute and skipped. Focus stays in the field: Up, Down, Home and End move, Enter picks, Escape closes. The list caps at about seven 48px rows and scrolls inside an acrylic flyout that flips above the field when there is no room below. A long list mounts 50 rows and loads more as it scrolls."
+        stack
+        code={`<Combobox
+  label="Guild member"
+  placeholder="Search by name"
+  options={members}
+  value={member}
+  onChange={setMember}
+  empty="No member matches."
+/>`}
+      >
+        <Combobox
+          label="Guild member"
+          className="w-96 max-w-full"
+          placeholder="Search by name"
+          options={MEMBERS}
+          value={one}
+          onChange={setOne}
+          empty="No member matches."
+        />
+        <Combobox
+          label="Disabled"
+          className="w-96 max-w-full"
+          disabled
+          options={MEMBERS}
+          value="4"
+          onChange={() => undefined}
+        />
+        <Combobox
+          label="With an error"
+          className="w-96 max-w-full"
+          options={MEMBERS}
+          value={undefined}
+          onChange={() => undefined}
+          error="Pick a member."
+        />
+      </Demo>
+
+      <Demo
+        title="Several choices, filters and a footer"
+        note="multiple takes and returns an array. Picking toggles an option and keeps the flyout open; selected options show a check and the field shows the selected labels and a count. The filters slot sits above the list and the footer below it. Here the query is controlled, so the footer can count the matches."
+        stack
+        code={`<Combobox
+  multiple
+  label="Members"
+  options={byRole}
+  value={members}
+  onChange={setMembers}
+  query={query}
+  onQueryChange={setQuery}
+  filters={<SegmentedControl label="Role" hideLabel options={roles} value={role} onChange={setRole} />}
+  footer={\`\${String(matching.length)} of \${String(all.length)} members\`}
+/>`}
+      >
+        <Combobox
+          multiple
+          label="Members"
+          className="w-96 max-w-full"
+          placeholder="Search by name"
+          options={inRole}
+          value={many}
+          onChange={setMany}
+          query={query}
+          onQueryChange={setQuery}
+          filters={
+            <SegmentedControl
+              label="Role"
+              hideLabel
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'Officer', label: 'Officers' },
+                { value: 'Raider', label: 'Raiders' },
+                { value: 'Trial', label: 'Trials' },
+              ]}
+              value={role}
+              onChange={setRole}
+            />
+          }
+          footer={`${String(matching.length)} of ${String(MEMBERS.length)} members`}
+        />
+      </Demo>
+
+      <Props
+        rows={[
+          [
+            'options',
+            'ComboboxOption[]',
+            '',
+            'value, label (a string: shown once picked, matched by the default filter), optional description, leading and trailing nodes, disabled.',
+          ],
+          ['value', 'string | undefined, or string[] with multiple', '', 'The selection.'],
+          ['onChange', '(value) => void', '', 'The picked value, or the new array with multiple.'],
+          [
+            'multiple',
+            'boolean',
+            'false',
+            'Pick several; picking toggles and keeps the flyout open.',
+          ],
+          ['label', 'ReactNode', '', 'Caption-sized label, linked by id.'],
+          ['hideLabel', 'boolean', 'false', 'The label is read to screen readers but not drawn.'],
+          ['info', 'string', '', 'What this field means, on an (i) beside the label.'],
+          ['error', 'ReactNode', '', 'Validation failure, under the control.'],
+          ['placeholder', 'string', '', 'Field text while nothing is selected.'],
+          [
+            'query, onQueryChange',
+            'string, (query) => void',
+            '',
+            'Controlled query; unset, the field holds it.',
+          ],
+          [
+            'filter',
+            '(option, query) => boolean',
+            'label contains query',
+            'Which options match the query.',
+          ],
+          ['filters', 'ReactNode', '', 'Above the list inside the flyout.'],
+          ['empty', 'ReactNode', 'No matches', 'In place of the list when nothing matches.'],
+          ['footer', 'ReactNode', '', 'Below the list inside the flyout.'],
+          ['className', 'string', '', 'Applied to the wrapper, not the field.'],
         ]}
       />
     </>

@@ -9,6 +9,13 @@ export {
   type ColumnSelectOption,
   type ColumnSelectProps,
 } from './ColumnSelect.js';
+export {
+  Combobox,
+  type ComboboxMultipleProps,
+  type ComboboxOption,
+  type ComboboxProps,
+  type ComboboxSingleProps,
+} from './Combobox.js';
 export { Notice, type NoticePlacement, type NoticeProps, type NoticeTone } from './Notice.js';
 export { Rating, type RatingProps, type RatingSize } from './Rating.js';
 export { Stat, StatStrip, type StatProps, type StatStripProps, type StatTone } from './Stat.js';
