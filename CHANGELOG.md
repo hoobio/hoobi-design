@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.61.0](https://github.com/hoobio/hoobi-design/compare/v0.60.0...v0.61.0) (2026-11-29)
+
+
+### Features
+
+* ✨ Combobox picks one or several options from a list filtered as the person types ([9344f15](https://github.com/hoobio/hoobi-design/commit/9344f15e9defcb94e237a0616662b4c443278a33))
+
 ## [0.60.0](https://github.com/hoobio/hoobi-design/compare/v0.59.0...v0.60.0) (2026-11-24)
 
 
