@@ -120,7 +120,6 @@ const QUERY_WIDE = {
   action: '@2xl:static @2xl:w-px @2xl:text-right @2xl:whitespace-nowrap',
   label: '@2xl:hidden',
   nowrap: '',
-  fluid: '',
   expandedRow: '@2xl:[&:has(+tr:hover)]:bg-surface',
   expansionRow:
     '@2xl:table-row @2xl:rounded-none @2xl:hover:bg-surface @2xl:[tr:hover+&]:bg-surface',
@@ -142,13 +141,12 @@ const MEASURED_WIDE = {
   action: 'static w-px text-right whitespace-nowrap',
   label: 'hidden',
   nowrap: 'whitespace-nowrap',
-  fluid: 'w-full max-w-0 truncate',
   expandedRow: '[&:has(+tr:hover)]:bg-surface',
   expansionRow: 'table-row rounded-none hover:bg-surface [tr:hover+&]:bg-surface',
   // max-w-0 keeps a wide panel from widening the table, which would stretch the measured cells.
   expansionCell: 'table-cell max-w-0',
 };
-// The primary column truncates, so it has no natural width: this is the room it must keep or stack.
+// The primary column truncates rather than hide: this is the room it must keep or stack.
 const PRIMARY_MIN = 320;
 
 /**
@@ -214,16 +212,12 @@ export function Table<T>({
     const rawPrimaryIndex = shown.findIndex((column) => column.primary);
     // A leading selection checkbox cell shifts every DOM column index by one.
     const primaryIndex = rawPrimaryIndex >= 0 && selection ? rawPrimaryIndex + 1 : rawPrimaryIndex;
-    const widths: number[] = [];
-    for (const row of Array.from(table.rows)) {
-      if (row.dataset.expansion !== undefined) continue;
-      Array.from(row.cells).forEach((cell, index) => {
-        if (index === primaryIndex) return;
-        widths[index] = Math.max(widths[index] ?? 0, cell.scrollWidth);
-      });
-    }
-    const needed =
-      widths.reduce((total, width) => total + width, 0) + (primaryIndex >= 0 ? PRIMARY_MIN : 0);
+    // A filled table hands its slack to every column, so the widths that must fit come from a min-content table.
+    table.style.width = 'min-content';
+    const natural = table.offsetWidth;
+    const primary = primaryIndex >= 0 ? (head.rows[0]?.cells[primaryIndex]?.offsetWidth ?? 0) : 0;
+    table.style.width = '';
+    const needed = natural - primary + (primaryIndex >= 0 ? PRIMARY_MIN : 0);
     if (needed > root.clientWidth) setStep(step + 1);
   };
 
@@ -376,7 +370,6 @@ export function Table<T>({
                     'px-3 py-2 font-medium',
                     column.align === 'end' ? 'text-right' : 'text-left',
                     !stacked && wide.nowrap,
-                    !stacked && column.primary && wide.fluid,
                     narrow && wide.narrow,
                     column.className,
                   )}
@@ -440,6 +433,7 @@ export function Table<T>({
                   {shown.map((column) => {
                     const narrow = !stacked && compact && column.compact !== undefined;
                     const valign = rowValign?.(row) ?? column.valign ?? 'middle';
+                    const content = narrow && column.compact ? column.compact(row) : column.cell(row);
                     return (
                       <td
                         key={column.id}
@@ -447,7 +441,9 @@ export function Table<T>({
                           column.primary
                             ? selection
                               ? 'min-w-0 grow basis-[calc(100%-36px)]'
-                              : 'w-full'
+                              : progressive && !stacked
+                                ? undefined
+                                : 'w-full'
                             : 'flex min-w-0 flex-col gap-1 text-caption',
                           // room for the action sitting in the card's corner
                           column.primary &&
@@ -457,7 +453,6 @@ export function Table<T>({
                           !stacked && wide[valign],
                           !stacked && column.align === 'end' && wide.end,
                           !stacked && wide.nowrap,
-                          !stacked && column.primary && wide.fluid,
                           narrow && wide.narrow,
                           column.className,
                         )}
@@ -467,7 +462,14 @@ export function Table<T>({
                             {column.header}
                           </span>
                         )}
-                        {narrow && column.compact ? column.compact(row) : column.cell(row)}
+                        {column.primary && progressive ? (
+                          // A minmax(0,max-content) track gives the cell a natural width for its share of slack and a zero minimum, so it truncates when tight.
+                          <div className={cx(!stacked && 'grid grid-cols-[minmax(0,max-content)]')}>
+                            <div className={cx(!stacked && 'truncate')}>{content}</div>
+                          </div>
+                        ) : (
+                          content
+                        )}
                       </td>
                     );
                   })}

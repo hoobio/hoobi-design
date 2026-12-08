@@ -33,6 +33,21 @@ test('collapsed rows render no panel, and an empty expansion matches none', () =
   assert.equal(out, html());
 });
 
+test('a progressive primary cell shrinks through a minmax track instead of filling the table', () => {
+  const progressive = html({
+    columns: [
+      { id: 'key', header: 'key', primary: true, cell: (r) => r.key },
+      { id: 'more', header: 'more', priority: 1, cell: () => 'x' },
+    ],
+  });
+  assert.match(
+    progressive,
+    /<div class="grid grid-cols-\[minmax\(0,max-content\)\]"><div class="truncate">a<\/div><\/div>/,
+  );
+  assert.doesNotMatch(progressive, /<td class="[^"]*w-full[^"]*"><div class="grid/);
+  assert.doesNotMatch(html(), /minmax/);
+});
+
 test('a header accessory renders beside the sort button, not inside it', () => {
   const out = html({
     onSortChange() {},

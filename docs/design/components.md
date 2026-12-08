@@ -143,7 +143,12 @@ behind a "+N" menu that names them, and the stack of row cards is the last resor
 when the primary column plus the must-show band (`priority >= 100`) no longer fits. A column
 declaring `priority` or `compact` turns this on: those cells stop wrapping, so the columns have a
 natural width to measure against the wrapper, the primary column truncates rather than letting the
-table scroll, and the cards are reached by that measurement instead of the `@2xl` query. A consumer
+table scroll, and the cards are reached by that measurement instead of the `@2xl` query. The
+measurement reads the table at `min-content` width, so the hide and stack decision uses unstretched
+widths and counts the row action under the "+N" header once; the primary column keeps 320px in
+that sum. Once every shown column fits, the browser's auto table layout shares the spare width
+across the columns in proportion to their content, and the primary column (a
+`minmax(0,max-content)` track around its cell) is the one that truncates when the room is tight. A consumer
 that passes neither prop keeps exactly the behaviour it had, container query included.
 
 Skeleton is deliberately absent. Toggle was considered and dropped: Checkbox covers the value case;
