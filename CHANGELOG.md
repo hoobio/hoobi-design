@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.63.1](https://github.com/hoobio/hoobi-design/compare/v0.63.0...v0.63.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* 🐛 Table progressive mode shares spare width across columns and counts the row action once ([5d9cb93](https://github.com/hoobio/hoobi-design/commit/5d9cb939940ea0b130b2567959054ed8896f727c))
+
 ## [0.63.0](https://github.com/hoobio/hoobi-design/compare/v0.62.0...v0.63.0) (2026-11-29)
 
 
