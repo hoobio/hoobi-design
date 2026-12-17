@@ -5,7 +5,7 @@
   <PropertyGroup>
     <HoobiDesignOwnedKeys>$(MSBuildThisFileDirectory)..\..\src\Hoobi.Design.Avalonia\obj\Hoobi.Design.Avalonia.keys.txt</HoobiDesignOwnedKeys>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>

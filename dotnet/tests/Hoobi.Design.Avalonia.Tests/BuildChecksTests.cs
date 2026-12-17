@@ -43,7 +43,7 @@ public sealed class BuildChecksTests : IDisposable
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
                 <OutputType>Exe</OutputType>
-                <TargetFramework>net10.0</TargetFramework>
+                <TargetFramework>net11.0</TargetFramework>
               </PropertyGroup>
               <ItemGroup>
                 <PackageReference Include="Hoobi.Design.Avalonia" Version="{Version}" />
@@ -81,13 +81,13 @@ public sealed class BuildChecksTests : IDisposable
             </UserControl>
             """);
 
-        var runtimeConfig = Path.Combine(consumer, "bin", "Debug", "net10.0", "Consumer.runtimeconfig.json");
+        var runtimeConfig = Path.Combine(consumer, "bin", "Debug", "net11.0", "Consumer.runtimeconfig.json");
         AssertBuild(0, "build", consumer);
         var defaults = File.ReadAllText(runtimeConfig);
         Assert.Contains("\"System.GC.Concurrent\": false", defaults, StringComparison.Ordinal);
         Assert.Contains("\"System.GC.ConserveMemory\": 5", defaults, StringComparison.Ordinal);
         Assert.Contains("\"System.GC.Gen0MaxBudget\": 8388608", defaults, StringComparison.Ordinal);
-        var licences = Path.Combine(consumer, "bin", "Debug", "net10.0", "licenses", "fonts");
+        var licences = Path.Combine(consumer, "bin", "Debug", "net11.0", "licenses", "fonts");
         Assert.Equal(["LICENSE-FluentSystemIcons.txt", "OFL-CascadiaCode.txt", "OFL-HankenGrotesk.txt"], Directory.GetFiles(licences).Select(Path.GetFileName).Order(StringComparer.Ordinal));
 
         AssertBuild(0, "build", consumer, "--no-restore", "-p:ConserveSeven=true", "-p:ConcurrentGarbageCollection=true");
