@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.1](https://github.com/hoobio/hoobi-design/compare/v0.65.0...v0.65.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **shell:** 🐛 open the drawer from a rightward swipe anywhere ([1d1d6bf](https://github.com/hoobio/hoobi-design/commit/1d1d6bf8795e0c838e9eec7341ffe9a98074d1c9))
+
 ## [0.65.0](https://github.com/hoobio/hoobi-design/compare/v0.64.0...v0.65.0) (2026-12-17)
 
 
