@@ -343,6 +343,57 @@ export function BadgePage() {
         ))}
       </Demo>
 
+      <Demo
+        title="Interactive"
+        note="onClick renders a button and href a link, each with the static chip's box: same height, padding and vertical alignment, so a clickable badge sits level with its static neighbours. Hover fills the chip; keyboard focus shows the global ring."
+        code={`<Badge tone="success" dot>Running</Badge>
+<Badge tone="accent" onClick={open}>3 subagents</Badge>
+<Badge tone="info" href="/sessions">Sessions</Badge>
+<Badge color="#409fff" onClick={open}>Example Guild</Badge>`}
+      >
+        <Badge tone="success" dot>
+          Running
+        </Badge>
+        <Badge tone="accent" onClick={() => undefined}>
+          3 subagents
+        </Badge>
+        <Badge tone="info" href="#/badge">
+          Sessions
+        </Badge>
+        <Badge color="#409fff" onClick={() => undefined}>
+          Example Guild
+        </Badge>
+        <Badge tone="warn">Queued</Badge>
+      </Demo>
+
+      <Demo
+        title="Badge row with a progress meter"
+        note="Lay a row out with items-center, never items-baseline. Phone width (360px) above, desktop width below; the interactive badge shares its line with the static ones."
+        stack
+        code={`<div className="flex flex-wrap items-center gap-2">
+  <Badge tone="success" dot>Running</Badge>
+  <Badge tone="accent" onClick={open}>3 subagents</Badge>
+  <Badge tone="neutral">opus</Badge>
+  <Progress className="w-32" value={64} />
+</div>`}
+      >
+        {['w-[360px] max-w-full', 'w-full'].map((width) => (
+          <div
+            key={width}
+            className={`${width} flex flex-wrap items-center gap-2 rounded-panel border border-border p-3`}
+          >
+            <Badge tone="success" dot>
+              Running
+            </Badge>
+            <Badge tone="accent" onClick={() => undefined}>
+              3 subagents
+            </Badge>
+            <Badge tone="neutral">opus</Badge>
+            <Progress className="w-32" value={64} />
+          </div>
+        ))}
+      </Demo>
+
       <Props
         rows={[
           [
@@ -350,6 +401,18 @@ export function BadgePage() {
             `'neutral' | 'accent' | 'success' | 'warn' | 'danger' | 'info'`,
             `'neutral'`,
             'Text and dot colour.',
+          ],
+          [
+            'onClick',
+            'MouseEventHandler',
+            '',
+            'Chip appearance: renders a <button type="button"> with the static chip box.',
+          ],
+          [
+            'href',
+            'string',
+            '',
+            'Chip appearance: renders an <a> with the static chip box.',
           ],
           [
             'color',

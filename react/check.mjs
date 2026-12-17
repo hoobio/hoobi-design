@@ -115,6 +115,19 @@ for (const file of [
   }
 }
 
+// A Badge inside a hand-written button or link takes the button's line box and sits off its
+// neighbours. The interactive form is Badge's own `onClick` or `href`.
+for (const file of [
+  ...src.map((f) => `src/${f}`),
+  ...readdirSync('../catalog/src').filter((f) => f.endsWith('.tsx')).map((f) => `../catalog/src/${f}`),
+]) {
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/<(button|a)\b(?:[^>]|=>)*>\s*<Badge\b/g)) {
+    const line = text.slice(0, m.index).split('\n').length;
+    errors.push(`${file}:${line}: Badge inside <${m[1]}> - use <Badge onClick> or <Badge href>`);
+  }
+}
+
 errors.push(...checkTokens());
 
 if (errors.length) {

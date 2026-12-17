@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 import { cx } from './cx.js';
 import { tipAnchor } from './tip.js';
 
@@ -6,7 +6,9 @@ export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warn' | 'danger' | '
 export type BadgeAppearance = 'chip' | 'text';
 export type BadgeSize = 'sm' | 'md';
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+export interface BadgeProps extends HTMLAttributes<HTMLElement> {
+  /** Renders the chip as a link with the static chip's box. A Badge is never wrapped in a hand-written link or button. */
+  href?: string;
   tone?: BadgeTone;
   /** A hex that replaces `tone` with an arbitrary hue, mixed into the chip's text and fill - for catalogue values whose colour is data rather than a semantic state. */
   color?: string;
@@ -23,6 +25,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   pulse?: boolean;
   /** Tooltip shown on hover and keyboard focus, explaining what the badge means. */
   tooltip?: string;
+  /** Chip appearance only: `onClick` renders a `<button type="button">` with the static chip's box. */
+  onClick?: MouseEventHandler<HTMLElement>;
 }
 
 const TONES: Record<BadgeTone, { text: string; dot: string }> = {
@@ -60,6 +64,8 @@ export function Badge({
   pulse = false,
   label,
   tooltip,
+  href,
+  onClick,
   className,
   style,
   children,
@@ -79,6 +85,7 @@ export function Badge({
           className,
         )}
         style={hued}
+        onClick={onClick}
         {...rest}
       >
         {label != null ? <span className="text-text-mute">{label} </span> : null}
@@ -97,16 +104,25 @@ export function Badge({
     );
   }
   const t = TONES[tone];
+  const Tag = href != null ? 'a' : onClick ? 'button' : 'span';
+  const interactive = Tag !== 'span';
   return (
-    <span
+    <Tag
       {...tipAnchor(tooltip)}
+      {...(Tag === 'a' ? { href } : Tag === 'button' ? { type: 'button' as const } : {})}
       className={cx(
-        'inline-flex items-center rounded-chip whitespace-nowrap',
+        'inline-flex items-center align-middle rounded-chip whitespace-nowrap',
         coloured ? cx('chip-color', mirage && 'mirage-chip') : cx('bg-chip', t.text),
+        interactive &&
+          cx(
+            'min-h-0 cursor-pointer transition-colors',
+            coloured ? 'hover:brightness-125' : 'hover:bg-surface-raised',
+          ),
         SIZES[size].chip,
         className,
       )}
       style={hued}
+      onClick={onClick}
       {...rest}
     >
       {dot ? (
@@ -120,6 +136,6 @@ export function Badge({
         />
       ) : null}
       {children}
-    </span>
+    </Tag>
   );
 }
