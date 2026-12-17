@@ -14,6 +14,7 @@ import {
 import { cx } from './cx.js';
 import { ChevronIcon } from './icons.js';
 import { tipAnchor } from './tip.js';
+import { SWIPE_EDGE_PX, lockAxis, settlesOpen, swipeProgress } from './swipe.js';
 import {
   MenuCloseContext,
   MenuDivider,
@@ -40,6 +41,8 @@ interface ShellState {
   /** Dismisses the below-md overlay pane; a no-op outside one. */
   closeOverlay: () => void;
 }
+
+const PANE_PX = 216;
 
 const ShellContext = createContext<ShellState>({
   collapsed: false,
@@ -97,6 +100,8 @@ export interface ShellProps {
    * the content padding either way - children need no wrapper of their own.
    */
   pageWidth?: 'default' | 'full';
+  /** Below md on touch: a swipe from the left edge opens the overlay pane, a swipe left closes it. false turns the gesture off. */
+  swipeToOpen?: boolean;
   children: ReactNode;
 }
 
@@ -164,6 +169,7 @@ export function Shell({
   paneSurface = 'seamless',
   mirage,
   pageWidth = 'default',
+  swipeToOpen = true,
   children,
 }: ShellProps) {
   const [uncontrolledCollapsed, setCollapsed] = useState(defaultCollapsed);
@@ -193,6 +199,112 @@ export function Shell({
       window.removeEventListener('keydown', onKey);
     };
   }, [overlayOpen]);
+
+  const [drag, setDrag] = useState<{ progress: number; settling: boolean } | null>(null);
+  const swipedOpen = useRef(false);
+  const settleTimer = useRef<number>(undefined);
+
+  useEffect(() => {
+    if (!overlayOpen) swipedOpen.current = false;
+  }, [overlayOpen]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(settleTimer.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!swipeToOpen) return;
+    let gesture: {
+      opening: boolean;
+      x0: number;
+      y0: number;
+      lastX: number;
+      lastT: number;
+      velocity: number;
+      locked: boolean;
+      progress: number;
+    } | null = null;
+
+    const settle = (open: boolean) => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setDrag({ progress: open ? 1 : 0, settling: !reduced });
+      settleTimer.current = window.setTimeout(
+        () => {
+          settleTimer.current = undefined;
+          swipedOpen.current = open;
+          setOverlayOpen(open);
+          setDrag(null);
+        },
+        reduced ? 0 : 250,
+      );
+    };
+
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      gesture = null;
+      if (
+        !t ||
+        e.touches.length !== 1 ||
+        settleTimer.current !== undefined ||
+        window.matchMedia('(min-width: 48rem)').matches
+      )
+        return;
+      if (!overlayOpen && t.clientX > SWIPE_EDGE_PX) return;
+      gesture = {
+        opening: !overlayOpen,
+        x0: t.clientX,
+        y0: t.clientY,
+        lastX: t.clientX,
+        lastT: e.timeStamp,
+        velocity: 0,
+        locked: false,
+        progress: overlayOpen ? 1 : 0,
+      };
+    };
+
+    const onMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!gesture || !t) return;
+      const dx = t.clientX - gesture.x0;
+      if (!gesture.locked) {
+        const axis = lockAxis(dx, t.clientY - gesture.y0);
+        if (!axis) return;
+        if (axis === 'y' || dx > 0 !== gesture.opening) {
+          gesture = null;
+          return;
+        }
+        gesture.locked = true;
+      }
+      e.preventDefault();
+      gesture.velocity = (t.clientX - gesture.lastX) / Math.max(1, e.timeStamp - gesture.lastT);
+      gesture.lastX = t.clientX;
+      gesture.lastT = e.timeStamp;
+      gesture.progress = swipeProgress(gesture.opening, dx, PANE_PX);
+      setDrag({ progress: gesture.progress, settling: false });
+    };
+
+    const onEnd = (e: TouchEvent) => {
+      const done = gesture;
+      gesture = null;
+      if (!done?.locked) return;
+      const velocity = e.type === 'touchcancel' ? 0 : done.velocity;
+      settle(settlesOpen(done.opening, done.progress, velocity));
+    };
+
+    window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onEnd);
+    window.addEventListener('touchcancel', onEnd);
+    return () => {
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onEnd);
+      window.removeEventListener('touchcancel', onEnd);
+    };
+  }, [swipeToOpen, overlayOpen]);
 
   // Whether the brand button collapses a pane on md+ (top mode and pinned panes have none).
   const canToggleMd = mode === 'side' && collapsible;
@@ -414,20 +526,30 @@ export function Shell({
           ) : null}
 
           {/* below md: overlay pane + scrim, WinUI LeftMinimal, whatever the mode. */}
-          {overlayOpen ? (
+          {overlayOpen || drag ? (
             <div className="fixed inset-0 z-30 md:hidden">
               {/* The scrim dismisses, not the wrapper: a click inside the pane (the user menu
                   expanding) is not a dismissal. Items close it themselves on navigation. */}
               <div
                 aria-hidden
-                className="fade-in absolute inset-0 bg-black/60"
+                className={cx(
+                  'absolute inset-0 bg-black/60',
+                  !drag && !swipedOpen.current && 'fade-in',
+                  drag?.settling && 'transition-opacity duration-250 ease-decelerate',
+                )}
+                style={drag ? { opacity: drag.progress } : undefined}
                 onClick={() => {
                   setOverlayOpen(false);
                 }}
               />
               <nav
                 aria-label="Main"
-                className="slide-in-left absolute inset-y-0 left-0 w-54 bg-surface pt-12"
+                className={cx(
+                  'absolute inset-y-0 left-0 w-54 bg-surface pt-12',
+                  !drag && !swipedOpen.current && 'slide-in-left',
+                  drag?.settling && 'transition-transform duration-250 ease-decelerate',
+                )}
+                style={drag ? { translate: `${(drag.progress - 1) * 100}% 0` } : undefined}
               >
                 {pane('overlay')}
               </nav>

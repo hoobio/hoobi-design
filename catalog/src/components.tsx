@@ -637,6 +637,12 @@ export function ShellPage() {
             'The Shell owns the content column: default centres a max-width column that breathes with the pane, full runs fluid. Children need no wrapper.',
           ],
           [
+            'swipeToOpen',
+            'boolean',
+            'true',
+            'Below md on touch: a swipe from the left edge opens the overlay pane and a swipe left closes it. false turns the gesture off.',
+          ],
+          [
             'mirage',
             'string (CSS image)',
             '',
