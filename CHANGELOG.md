@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.66.3](https://github.com/hoobio/hoobi-design/compare/v0.66.2...v0.66.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* 🐛 align Shell.User chevron's right inset with the avatar's left inset ([7f22461](https://github.com/hoobio/hoobi-design/commit/7f2246129b7ed6a0cdfe39bb5f807f43732c7ec8))
+* **shell:** 🐛 omit the pane title blocks when title and subtitle are unset ([bd3d226](https://github.com/hoobio/hoobi-design/commit/bd3d2262fb95ac05f377017f79990ddd16ce05e4))
+
 ## [0.66.2](https://github.com/hoobio/hoobi-design/compare/v0.66.1...v0.66.2) (2026-12-17)
 
 
