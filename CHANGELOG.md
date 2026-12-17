@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.66.1](https://github.com/hoobio/hoobi-design/compare/v0.66.0...v0.66.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* 🐛 align Card actions to the title's first line on one centred row ([e108fe6](https://github.com/hoobio/hoobi-design/commit/e108fe6ce1e9f139a9520cda4ef77c14b74f9ae4))
+
 ## [0.66.0](https://github.com/hoobio/hoobi-design/compare/v0.65.1...v0.66.0) (2026-12-17)
 
 
