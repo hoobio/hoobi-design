@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.66.2](https://github.com/hoobio/hoobi-design/compare/v0.66.1...v0.66.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* 🐛 keep Spinner round in a flex row ([2bfba2e](https://github.com/hoobio/hoobi-design/commit/2bfba2e959314e5a473ffe5e0fc76a5297db55b2))
+
 ## [0.66.1](https://github.com/hoobio/hoobi-design/compare/v0.66.0...v0.66.1) (2026-12-17)
 
 
