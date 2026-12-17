@@ -1102,6 +1102,43 @@ export function CardPage() {
         }
       />
       <Demo
+        title="Actions beside a two-line title"
+        note="The actions slot is one items-center row, 28px tall (the sm Button height), aligned to the title's first line. Badges, interactive badges and icon buttons share that centre line however long the title runs. Put them straight in actions, with no wrapper of your own."
+        stack
+        code={`<Card
+  title="Refactor the session manager so the dashboard header stops drifting on narrow screens"
+  actions={
+    <>
+      <Badge tone="success" dot>Running</Badge>
+      <Badge tone="accent" onClick={open}>1 agent</Badge>
+      <Button size="sm" variant="ghost" aria-label="Mark done"><CheckIcon /></Button>
+    </>
+  }
+>
+  Body.
+</Card>`}
+      >
+        <Card
+          className="w-full max-w-[28rem]"
+          title="Refactor the session manager so the dashboard header stops drifting on narrow screens"
+          actions={
+            <>
+              <Badge tone="success" dot>
+                Running
+              </Badge>
+              <Badge tone="accent" onClick={() => undefined}>
+                1 agent
+              </Badge>
+              <Button size="sm" variant="ghost" aria-label="Mark done">
+                ✓
+              </Button>
+            </>
+          }
+        >
+          <p className="text-body text-text-dim">Body.</p>
+        </Card>
+      </Demo>
+      <Demo
         title="Anatomy"
         stack
         code={`<Card>Bare surface, no header.</Card>

@@ -8,7 +8,7 @@ row with a fine pointer, flipped and clamped at the viewport edge, and drill-dow
 back row on `(pointer: coarse), (max-width: 40rem)`; one open path per menu, so Escape closes one
 level and a leaf closes the whole menu; an icon-less row reserves the icon gutter when another row of its menu has an icon, and `gutter={false}` on `Menu.Item` or `Menu.Sub` drops it, set on every row of a group in which no row has an icon), Badge (tone + optional dot + tooltip, covers status dots; `color`
 swaps the tone for an arbitrary hex - the coloured-chip primitive; the chip is `inline-flex`, 20px tall (`sm` 18px) and `align-middle`, so it sits level with its neighbours in any row. `onClick` renders a `<button type="button">` and `href` an `<a>` with the same box, a hover fill and the global focus ring; a Badge is never wrapped in a hand-written `<button>` or `<a>`, which `check.mjs` rejects. A row of badges, a progress bar and other inline neighbours is laid out with `flex flex-wrap items-center gap-2`, not `items-baseline`), Card
-(optional scoped mirage), CodeBlock (bring-your-own-engine: consumers install highlight.js and pass
+(optional scoped mirage; `actions` is one `items-center` row, at least 28px tall (the `sm` Button height), aligned to the title's first line, so Badges, interactive Badges and `sm` icon Buttons share a centre line beside a title of any length and are passed straight in, with no wrapper), CodeBlock (bring-your-own-engine: consumers install highlight.js and pass
 `html`; the stylesheet maps standard hljs token classes onto the theme tokens, so any grammar
 renders in Ayu Mirage), Modal, Tabs (controlled), Table (sortable columns, controlled sort), Breadcrumbs,
 Timeline (`Timeline.Item`), DescriptionList,

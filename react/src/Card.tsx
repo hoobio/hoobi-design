@@ -46,12 +46,18 @@ export function Card({
     title || actions ? (
       <div
         className={cx(
-          'flex items-baseline justify-between gap-3',
+          'flex items-start justify-between gap-3',
           padded ? 'mb-3' : 'border-b border-bg p-4',
         )}
       >
-        {title ? <h3 className="text-body-strong text-text">{title}</h3> : <span />}
-        {actions}
+        {title ? (
+          <h3 className={cx('min-w-0 text-body-strong text-text', actions != null && 'pt-1')}>{title}</h3>
+        ) : (
+          <span />
+        )}
+        {actions ? (
+          <div className="flex min-h-7 shrink-0 items-center gap-2">{actions}</div>
+        ) : null}
       </div>
     ) : null;
 
