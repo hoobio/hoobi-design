@@ -1023,7 +1023,7 @@ function ShellUser({
               aria-hidden
               fill="none"
               className={cx(
-                'mr-3 size-3 shrink-0 text-text-mute transition-transform duration-250 ease-standard',
+                '-mr-0.5 size-3 shrink-0 text-text-mute transition-transform duration-250 ease-standard',
                 open && 'rotate-180',
               )}
             >
