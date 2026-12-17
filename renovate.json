@@ -25,6 +25,12 @@
       "matchUpdateTypes": ["major"],
       "groupName": "all major dependencies",
       "groupSlug": "all-major"
+    },
+    {
+      "description": "Workflow dotnet-version is the .NET 10 runtime for the net10 tests; dotnet/global.json sets the SDK",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["dotnet-sdk"],
+      "enabled": false
     }
   ]
 }
