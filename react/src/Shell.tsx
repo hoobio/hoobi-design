@@ -705,7 +705,7 @@ function ShellItem({
       {meta ? (
         <span
           className={cx(
-            'mr-3 flex shrink-0 items-center transition-opacity',
+            'flex shrink-0 items-center transition-opacity',
             railed ? 'opacity-0' : 'opacity-100',
           )}
         >
