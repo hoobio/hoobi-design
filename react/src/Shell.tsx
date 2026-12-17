@@ -14,7 +14,7 @@ import {
 import { cx } from './cx.js';
 import { ChevronIcon } from './icons.js';
 import { tipAnchor } from './tip.js';
-import { SWIPE_EDGE_PX, lockAxis, settlesOpen, swipeProgress } from './swipe.js';
+import { blocksSwipe, lockAxis, settlesOpen, swipeProgress } from './swipe.js';
 import {
   MenuCloseContext,
   MenuDivider,
@@ -100,7 +100,7 @@ export interface ShellProps {
    * the content padding either way - children need no wrapper of their own.
    */
   pageWidth?: 'default' | 'full';
-  /** Below md on touch: a swipe from the left edge opens the overlay pane, a swipe left closes it. false turns the gesture off. */
+  /** Below md on touch: a rightward swipe starting anywhere except on an input or a horizontally scrollable element opens the overlay pane (the system back gesture owns the screen edge), a swipe left closes it. false turns the gesture off. */
   swipeToOpen?: boolean;
   children: ReactNode;
 }
@@ -252,7 +252,7 @@ export function Shell({
         window.matchMedia('(min-width: 48rem)').matches
       )
         return;
-      if (!overlayOpen && t.clientX > SWIPE_EDGE_PX) return;
+      if (!overlayOpen && blocksSwipe(e.target)) return;
       gesture = {
         opening: !overlayOpen,
         x0: t.clientX,

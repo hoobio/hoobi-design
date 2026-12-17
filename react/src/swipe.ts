@@ -1,5 +1,17 @@
-export const SWIPE_EDGE_PX = 20;
 export const SWIPE_LOCK_PX = 10;
+
+const SWIPE_BLOCKERS = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
+
+export function blocksSwipe(target: EventTarget | null): boolean {
+  for (let el = target instanceof Element ? target : null; el; el = el.parentElement) {
+    if (el.matches(SWIPE_BLOCKERS)) return true;
+    if (el.scrollWidth > el.clientWidth) {
+      const overflowX = getComputedStyle(el).overflowX;
+      if (overflowX === 'auto' || overflowX === 'scroll') return true;
+    }
+  }
+  return false;
+}
 export const SWIPE_OPEN_RATIO = 0.4;
 export const SWIPE_FLICK_PX_PER_MS = 0.5;
 

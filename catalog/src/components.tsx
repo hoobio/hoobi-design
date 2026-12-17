@@ -641,7 +641,7 @@ export function ShellPage() {
             'swipeToOpen',
             'boolean',
             'true',
-            'Below md on touch: a swipe from the left edge opens the overlay pane and a swipe left closes it. false turns the gesture off.',
+            'Below md on touch: a rightward swipe starting anywhere (not on an input or a horizontally scrollable element) opens the overlay pane and a swipe left closes it. false turns the gesture off.',
           ],
           [
             'mirage',
