@@ -327,6 +327,8 @@ export function Shell({
    * brand mark, which reveals the expand glyph on hover. It sits in the bar's pane
    * column when there is a bar, and at the top of the pane itself when there is not.
    */
+  const hasTitle = Boolean(title || subtitle);
+
   const paneHeader = () =>
     collapsed ? (
       <button
@@ -348,12 +350,16 @@ export function Shell({
       </button>
     ) : (
       <>
-        <span className="flex min-w-0 flex-1 flex-col justify-center pl-3">
-          <span className="truncate text-body-strong leading-5 text-text">{title}</span>
-          {subtitle ? (
-            <span className="truncate text-caption-small leading-4 text-text-mute">{subtitle}</span>
-          ) : null}
-        </span>
+        {hasTitle ? (
+          <span className="flex min-w-0 flex-1 flex-col justify-center pl-3">
+            <span className="truncate text-body-strong leading-5 text-text">{title}</span>
+            {subtitle ? (
+              <span className="truncate text-caption-small leading-4 text-text-mute">
+                {subtitle}
+              </span>
+            ) : null}
+          </span>
+        ) : null}
         {collapsible ? (
           <button
             type="button"
@@ -448,7 +454,7 @@ export function Shell({
             </div>
           ) : null}
           {/* Collapsed, the wordmark takes the window-title spot: centred across the bar. */}
-          {mode === 'side' && collapsed && showBar ? (
+          {mode === 'side' && collapsed && showBar && hasTitle ? (
             <span className="fade-in pointer-events-none absolute inset-x-0 hidden flex-col items-center justify-center text-center md:flex">
               <span className="truncate text-body-strong leading-5 text-text">{title}</span>
               {subtitle ? (
@@ -466,14 +472,16 @@ export function Shell({
                 {brand}
               </span>
             ) : null}
-            <span className={cx('flex min-w-0 flex-col justify-center', !brand && 'pl-3')}>
-              <span className="truncate text-body-strong leading-5 text-text">{title}</span>
-              {subtitle ? (
-                <span className="truncate text-caption-small leading-4 text-text-mute">
-                  {subtitle}
-                </span>
-              ) : null}
-            </span>
+            {hasTitle ? (
+              <span className={cx('flex min-w-0 flex-col justify-center', !brand && 'pl-3')}>
+                <span className="truncate text-body-strong leading-5 text-text">{title}</span>
+                {subtitle ? (
+                  <span className="truncate text-caption-small leading-4 text-text-mute">
+                    {subtitle}
+                  </span>
+                ) : null}
+              </span>
+            ) : null}
             <button
               type="button"
               onClick={toggle}
