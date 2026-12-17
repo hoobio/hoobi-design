@@ -32,6 +32,7 @@ import {
   Persona,
   Popover,
   Progress,
+  ProgressRing,
   RadioCards,
   Rating,
   ReorderGrip,
@@ -3171,6 +3172,49 @@ export function TabsPage() {
           ['value', 'string', 'required', 'id of the selected tab.'],
           ['onChange', '(id: string) => void', 'required', 'Fired on click.'],
           ['className', 'string', '', 'Merged onto the tablist.'],
+        ]}
+      />
+    </>
+  );
+}
+
+export function ProgressRingPage() {
+  return (
+    <>
+      <Import names="ProgressRing" />
+      <Playground
+        knobs={{ value: { kind: 'select', options: ['12', '38', '72', '95', '100'], init: '72' } }}
+        render={(v) => <ProgressRing value={Number(v.value)} aria-label="Context used" />}
+        code={(v) => `<ProgressRing value={${String(v.value)}} aria-label="Context used" />`}
+      />
+      <Demo
+        title="Tone thresholds"
+        note="Without a tone prop the stroke is accent below 70, warn from 70 and danger from 90."
+        code={`<ProgressRing value={40} aria-label="Context used" />
+<ProgressRing value={75} aria-label="Context used" />
+<ProgressRing value={95} aria-label="Context used" />`}
+      >
+        <ProgressRing value={40} aria-label="Context used" />
+        <ProgressRing value={75} aria-label="Context used" />
+        <ProgressRing value={95} aria-label="Context used" />
+      </Demo>
+      <Demo
+        title="Size and label"
+        note="The centre label is for sizes of 40px and above. The stroke width is fixed at 3px."
+        code={`<ProgressRing value={64} size={48} label="64" aria-label="Downloading" />
+<ProgressRing value={100} size={48} tone="success" label="100" aria-label="Imported" />`}
+      >
+        <ProgressRing value={64} size={48} label="64" aria-label="Downloading" />
+        <ProgressRing value={100} size={48} tone="success" label="100" aria-label="Imported" />
+      </Demo>
+      <Props
+        rows={[
+          ['value', 'number', 'required', 'Percent, clamped to 0-100.'],
+          ['size', 'number', '20', 'Width and height in px.'],
+          ['label', 'ReactNode', '', 'Centre content.'],
+          ['tone', "'accent' | 'success' | 'warn' | 'danger'", 'by value', 'Stroke colour. Default: accent below 70, warn from 70, danger from 90.'],
+          ['aria-label', 'string', '', 'Accessible name for the progressbar.'],
+          ['className', 'string', '', 'Applied to the wrapper.'],
         ]}
       />
     </>

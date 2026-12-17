@@ -103,6 +103,7 @@ export {
 } from './Popover.js';
 export { Persona, type PersonaProps, type PersonaTone } from './Persona.js';
 export { Progress, type ProgressProps } from './Progress.js';
+export { ProgressRing, type ProgressRingProps } from './ProgressRing.js';
 export { Section, type SectionProps } from './Section.js';
 export { SectionNav, type SectionNavItem, type SectionNavProps } from './SectionNav.js';
 export {

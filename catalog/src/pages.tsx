@@ -52,6 +52,7 @@ import {
   PersonaPage,
   PopoverPage,
   ProgressPage,
+  ProgressRingPage,
   RadioCardsPage,
   RatingPage,
   ReorderListPage,
@@ -409,6 +410,13 @@ export const PAGES: Page[] = [
     title: 'Progress',
     caption: 'A 4px determinate bar with an optional label row.',
     render: () => <ProgressPage />,
+  },
+  {
+    id: 'progress-ring',
+    group: 'Progress',
+    title: 'ProgressRing',
+    caption: 'A circular determinate indicator, 20px by default, with an optional centre label.',
+    render: () => <ProgressRingPage />,
   },
   {
     id: 'spinner',
