@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.66.0](https://github.com/hoobio/hoobi-design/compare/v0.65.1...v0.66.0) (2026-12-17)
+
+
+### Features
+
+* ✨ add interactive Badge (onClick, href) with the static chip's box ([54aea64](https://github.com/hoobio/hoobi-design/commit/54aea64d8215b7ebdc6e36339eb44859938b2466))
+
+
+### Bug Fixes
+
+* 🐛 drop the margin around Shell.Item meta so it sits at the item's inset ([ace7892](https://github.com/hoobio/hoobi-design/commit/ace7892b01672523354fe70a064b41bea73f0709))
+
 ## [0.65.1](https://github.com/hoobio/hoobi-design/compare/v0.65.0...v0.65.1) (2026-12-17)
 
 
