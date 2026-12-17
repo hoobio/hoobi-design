@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.65.0](https://github.com/hoobio/hoobi-design/compare/v0.64.0...v0.65.0) (2026-12-17)
+
+
+### Features
+
+* **markdown:** ✨ render links, headings, code, tables and quotes ([29d0421](https://github.com/hoobio/hoobi-design/commit/29d042109b68fcc578f1df7c3667ea52c01732b7))
+* **progress:** ✨ add ProgressRing ([14125a5](https://github.com/hoobio/hoobi-design/commit/14125a5ffdd66ac461fa596345603333402e5a41))
+
+
+### Bug Fixes
+
+* **switch:** 🐛 centre the track against the label vertically ([5d8d9fb](https://github.com/hoobio/hoobi-design/commit/5d8d9fbdf8f6130349dbfc73fa89effad07b7a51))
+
 ## [0.64.0](https://github.com/hoobio/hoobi-design/compare/v0.63.1...v0.64.0) (2026-12-17)
 
 
