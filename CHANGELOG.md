@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.66.4](https://github.com/hoobio/hoobi-design/compare/v0.66.3...v0.66.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **markdown:** 🐛 derive quote, code, rule, table and link colours from the text colour ([f61cdcb](https://github.com/hoobio/hoobi-design/commit/f61cdcb36b37ca3926237b3229b0fd666633b0fe))
+
 ## [0.66.3](https://github.com/hoobio/hoobi-design/compare/v0.66.2...v0.66.3) (2026-12-17)
 
 
