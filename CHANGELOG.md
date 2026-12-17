@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.64.0](https://github.com/hoobio/hoobi-design/compare/v0.63.1...v0.64.0) (2026-12-17)
+
+
+### Features
+
+* **shell:** ✨ swipe from the left edge to open the mobile navigation drawer ([530943d](https://github.com/hoobio/hoobi-design/commit/530943d4b3f4b0a62739bc3bbff96c32a59b17b6))
+
 ## [0.63.1](https://github.com/hoobio/hoobi-design/compare/v0.63.0...v0.63.1) (2026-12-08)
 
 
