@@ -12,6 +12,8 @@ export interface MultiSelectOption {
   iconUrl?: string;
   /** Shown in the disabled style and never selectable; a value of it in `value` is ignored. */
   disabled?: boolean;
+  /** Makes this option a group: a tri-state row that selects or clears its children. Its own value is never in `value`. One level only. */
+  children?: MultiSelectOption[];
 }
 
 export interface MultiSelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
@@ -25,6 +27,12 @@ export interface MultiSelectProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   footer?: ReactNode;
 }
 
+export function toggleGroupValues(members: string[], selected: string[]): string[] {
+  return members.every((v) => selected.includes(v))
+    ? selected.filter((v) => !members.includes(v))
+    : [...selected, ...members.filter((v) => !selected.includes(v))];
+}
+
 export function MultiSelect({
   label,
   options,
@@ -35,14 +43,69 @@ export function MultiSelect({
   className,
   ...rest
 }: MultiSelectProps) {
-  const selected = value.filter((v) => !options.some((o) => o.value === v && o.disabled));
-  const toggle = (optionValue: string) => {
-    const next = selected.includes(optionValue)
-      ? selected.filter((v) => v !== optionValue)
-      : [...selected, optionValue];
-    const known = options.filter((o) => next.includes(o.value)).map((o) => o.value);
-    const unknown = next.filter((v) => !options.some((o) => o.value === v));
+  const leaves = options.flatMap((o) => o.children ?? [o]);
+  const selected = value.filter((v) => !leaves.some((o) => o.value === v && o.disabled));
+  const commit = (next: string[]) => {
+    const known = leaves.filter((o) => next.includes(o.value)).map((o) => o.value);
+    const unknown = next.filter((v) => !leaves.some((o) => o.value === v));
     onChange([...known, ...unknown]);
+  };
+  const toggle = (optionValue: string) => {
+    commit(
+      selected.includes(optionValue)
+        ? selected.filter((v) => v !== optionValue)
+        : [...selected, optionValue],
+    );
+  };
+  const toggleGroup = (group: MultiSelectOption) => {
+    const members = (group.children ?? []).filter((o) => !o.disabled).map((o) => o.value);
+    commit(toggleGroupValues(members, selected));
+  };
+  const row = (option: MultiSelectOption) => (
+    <Checkbox
+      key={option.value}
+      className={cx('w-full rounded-control px-2.5', !option.disabled && 'hover:bg-surface')}
+      checked={selected.includes(option.value)}
+      disabled={option.disabled}
+      onChange={() => {
+        toggle(option.value);
+      }}
+      label={
+        option.iconUrl ? (
+          <span className="inline-flex items-center gap-2">
+            <img src={option.iconUrl} alt="" className="size-4 shrink-0" />
+            {option.label}
+          </span>
+        ) : (
+          option.label
+        )
+      }
+    />
+  );
+  const groupRow = (group: MultiSelectOption, children: MultiSelectOption[]) => {
+    const members = children.filter((o) => !o.disabled);
+    const picked = members.filter((o) => selected.includes(o.value)).length;
+    return (
+      <div key={group.value} className="flex flex-col gap-1">
+        <Checkbox
+          className="w-full rounded-control px-2.5 hover:bg-surface"
+          checked={members.length > 0 && picked === members.length}
+          indeterminate={picked > 0 && picked < members.length}
+          disabled={members.length === 0}
+          onChange={() => {
+            toggleGroup(group);
+          }}
+          label={group.label}
+        />
+        <div
+          role="group"
+          aria-label={typeof group.label === 'string' ? group.label : undefined}
+          className="flex flex-col gap-1 pl-6"
+        >
+          {children.map(row)}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -74,27 +137,7 @@ export function MultiSelect({
       )}
     >
       <div className="flex flex-col gap-1">
-        {options.map((option) => (
-          <Checkbox
-            key={option.value}
-            className={cx('w-full rounded-control px-2.5', !option.disabled && 'hover:bg-surface')}
-            checked={selected.includes(option.value)}
-            disabled={option.disabled}
-            onChange={() => {
-              toggle(option.value);
-            }}
-            label={
-              option.iconUrl ? (
-                <span className="inline-flex items-center gap-2">
-                  <img src={option.iconUrl} alt="" className="size-4 shrink-0" />
-                  {option.label}
-                </span>
-              ) : (
-                option.label
-              )
-            }
-          />
-        ))}
+        {options.map((option) => (option.children ? groupRow(option, option.children) : row(option)))}
         <Button
           type="button"
           variant="ghost"

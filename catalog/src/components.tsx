@@ -1715,8 +1715,22 @@ const TAG_OPTIONS = [
   { value: 'pvp', label: 'PvP' },
 ];
 
+const ACCOUNT_OPTIONS = [
+  {
+    value: 'work',
+    label: 'Work',
+    children: [
+      { value: 'au', label: 'AU/NZ' },
+      { value: 'eu', label: 'MY/EU' },
+      { value: 'sandbox', label: 'Sandbox' },
+    ],
+  },
+  { value: 'personal', label: 'Personal' },
+];
+
 export function MultiSelectPage() {
   const [classes, setClasses] = useState<string[]>(['mage']);
+  const [accounts, setAccounts] = useState<string[]>(['au', 'eu']);
   const [tags, setTags] = useState<string[]>([]);
   return (
     <>
@@ -1766,6 +1780,32 @@ export function MultiSelectPage() {
         />
       </Demo>
 
+      <Demo
+        title="Groups"
+        note="An option with children is a group. Its checkbox is checked when every enabled child is, indeterminate when some are, and toggling it selects or clears them all. value holds the child values only."
+        code={`const [accounts, setAccounts] = useState<string[]>(['au', 'eu']);
+
+<MultiSelect
+  label="Account"
+  options={[
+    { value: 'work', label: 'Work', children: [
+      { value: 'au', label: 'AU/NZ' },
+      { value: 'eu', label: 'MY/EU' },
+    ] },
+    { value: 'personal', label: 'Personal' },
+  ]}
+  value={accounts}
+  onChange={setAccounts}
+/>`}
+      >
+        <MultiSelect
+          label="Account"
+          options={ACCOUNT_OPTIONS}
+          value={accounts}
+          onChange={setAccounts}
+        />
+      </Demo>
+
       <Props
         rows={[
           ['label', 'string', '', 'The trigger text, and the popover panel label.'],
@@ -1773,7 +1813,7 @@ export function MultiSelectPage() {
             'options',
             'MultiSelectOption[]',
             '',
-            'value, label (a node, so an option can be coloured), optional iconUrl (16px), optional disabled (disabled style, cannot be toggled, its value is dropped from the count and from onChange).',
+            'value, label (a node, so an option can be coloured), optional iconUrl (16px), optional disabled (disabled style, cannot be toggled, its value is dropped from the count and from onChange), optional children (one level of options: the option becomes a tri-state group row and its own value is never selected).',
           ],
           ['value', 'string[]', '', 'The selected option values, in any order.'],
           [
