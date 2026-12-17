@@ -349,7 +349,10 @@ function parse(src: string[]): Block[] {
   return blocks;
 }
 
-const LINK_CLASS = 'text-accent-blue underline underline-offset-2 hover:text-accent-cyan';
+const LINK_CLASS =
+  'text-accent-blue underline underline-offset-2 hover:text-accent-cyan [:where(.bg-accent-fill,.bg-accent)_&]:text-current [:where(.bg-accent-fill,.bg-accent)_&]:hover:text-current';
+const QUOTE_TEXT_CLASS = 'text-current/85 [:where(.bg-accent-fill,.bg-accent)_&]:text-current';
+const CODE_BG_CLASS = 'bg-chip/60';
 const HEADING_CLASS = [
   '',
   'text-body-large',
@@ -378,7 +381,10 @@ function render(nodes: Inline[]): ReactNode[] {
         return (
           <code
             key={i}
-            className="rounded-control bg-chip px-1 font-mono text-[0.9em] [overflow-wrap:anywhere]"
+            className={cx(
+              'rounded-control px-1 font-mono text-[0.9em] [overflow-wrap:anywhere]',
+              CODE_BG_CLASS,
+            )}
           >
             {node.text}
           </code>
@@ -433,7 +439,7 @@ function CopyCode({ code }: { code: string }) {
       onClick={() => {
         copy(code);
       }}
-      className="inline-flex h-7 shrink-0 items-center gap-1 rounded-control border-0 bg-transparent px-1.5 text-caption-small text-text-dim hover:bg-surface hover:text-text pointer-coarse:h-9 pointer-coarse:px-2.5"
+      className="inline-flex h-7 shrink-0 items-center gap-1 rounded-control border-0 bg-transparent px-1.5 text-caption-small text-current/70 hover:bg-current/15 hover:text-current pointer-coarse:h-9 pointer-coarse:px-2.5"
     >
       {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
       {copied ? 'Copied' : null}
@@ -455,23 +461,26 @@ function renderBlock(block: Block, key: number): ReactNode {
     }
     case 'code':
       return (
-        <div key={key} className="min-w-0 rounded-control bg-chip">
+        <div key={key} className={cx('min-w-0 rounded-control', CODE_BG_CLASS)}>
           <div className="flex items-center justify-between gap-2 pt-1 pr-1 pl-3">
-            <span className="font-mono text-caption-small text-text-mute">{block.lang}</span>
+            <span className="font-mono text-caption-small text-current/70">{block.lang}</span>
             <CopyCode code={block.code} />
           </div>
-          <pre className="styled-scrollbar overflow-x-auto px-3 pt-1 pb-3 font-mono text-caption whitespace-pre text-text">
+          <pre className="styled-scrollbar overflow-x-auto px-3 pt-1 pb-3 font-mono text-caption whitespace-pre">
             <code>{block.code}</code>
           </pre>
         </div>
       );
     case 'hr':
-      return <hr key={key} className="border-border" />;
+      return <hr key={key} className="border-current/30" />;
     case 'quote':
       return (
         <blockquote
           key={key}
-          className="flex flex-col gap-2 border-0 border-l-2 border-solid border-border pl-3 text-text-dim"
+          className={cx(
+            'flex flex-col gap-2 border-0 border-l-2 border-solid border-current/50 pl-3',
+            QUOTE_TEXT_CLASS,
+          )}
         >
           {block.blocks.map(renderBlock)}
         </blockquote>
@@ -486,7 +495,7 @@ function renderBlock(block: Block, key: number): ReactNode {
                   <th
                     key={c}
                     style={{ textAlign: block.align[c] }}
-                    className="border-0 border-b border-solid border-border px-2 py-1 text-left font-semibold"
+                    className="border-0 border-b border-solid border-current/30 px-2 py-1 text-left font-semibold"
                   >
                     {render(cell)}
                   </th>
@@ -500,7 +509,7 @@ function renderBlock(block: Block, key: number): ReactNode {
                     <td
                       key={c}
                       style={{ textAlign: block.align[c] }}
-                      className="border-0 border-b border-solid border-border px-2 py-1 text-left"
+                      className="border-0 border-b border-solid border-current/30 px-2 py-1 text-left"
                     >
                       {render(cell)}
                     </td>

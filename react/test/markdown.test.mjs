@@ -143,6 +143,22 @@ test('strikethrough and escapes', () => {
   assert.equal(html('~~old~~ \\*lit\\*'), '<p><del>old</del> *lit*</p>');
 });
 
+test('secondary elements derive from the text colour', () => {
+  const out = renderToStaticMarkup(
+    createElement(
+      Markdown,
+      {},
+      '> q\n\n---\n\n[a](https://example.com) `c`\n\n| h |\n|---|\n| c |\n\n```\nx\n```',
+    ),
+  );
+  assert.ok(!/text-text|border-border|bg-chip(?!\/)/.test(out));
+  assert.ok(out.includes('text-current/85'));
+  assert.ok(out.includes('border-current/50'));
+  assert.ok(out.includes('border-current/30'));
+  assert.ok(out.includes('bg-chip/60'));
+  assert.ok(out.includes('[:where(.bg-accent-fill,.bg-accent)_&amp;]:text-current'));
+});
+
 test('inline renders a span with no blocks', () => {
   assert.equal(
     renderToStaticMarkup(createElement(Markdown, { inline: true }, 'Linked to **X**')),

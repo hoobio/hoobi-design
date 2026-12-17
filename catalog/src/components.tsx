@@ -4889,6 +4889,21 @@ export function MarkdownPage() {
       </Demo>
 
       <Demo
+        title="On an accent fill"
+        note="Quotes, rules, table lines and code derive from the text colour; links turn to the text colour with an underline inside bg-accent-fill. White on accent-fill is 4.60:1, so quote text keeps full strength there; on the default surfaces it is 85%."
+        code={`<div className="bg-accent-fill text-on-accent"><Markdown>{comment}</Markdown></div>`}
+      >
+        <div className="grid w-full gap-3 md:grid-cols-2">
+          <div className="rounded-panel bg-surface-raised p-3 text-body text-text">
+            <Markdown>{MARKDOWN_SAMPLE}</Markdown>
+          </div>
+          <div className="rounded-panel bg-accent-fill p-3 text-body text-on-accent">
+            <Markdown>{MARKDOWN_SAMPLE}</Markdown>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo
         title="inline"
         note="For a one-line slot such as a label: inline formatting in a span, no blocks."
         code={`<Markdown inline>{'Linked the file to **Cyberpunk: Edgerunners II**'}</Markdown>`}
