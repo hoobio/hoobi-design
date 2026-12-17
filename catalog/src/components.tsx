@@ -4716,16 +4716,32 @@ Reply with a number:
 1. **[SubsPlease] Edgerunners - 01**
 2. the current file
 
-A [link](https://example.com), a \`code\` span and snake_case stay text.`;
+### Notes
+
+A [link](https://example.com), https://example.com/bare, a \`code\` span, ~~old~~ and snake_case.
+
+> A quote with **emphasis**.
+
+- Parent
+  - Nested
+
+| Name | Count |
+|:-----|------:|
+| a    | 1     |
+
+\`\`\`ts
+const answer: number = 42;
+\`\`\``;
 
 export function MarkdownPage() {
   return (
     <>
       <Import names="Markdown" />
       <p className="text-body text-text-dim">
-        The markdown subset Seerr renders in a comment: paragraphs, line breaks, strong, em, and
-        bulleted and numbered lists. Everything else stays literal text, a link included. The output
-        is React nodes, never HTML. Size and colour come from the parent.
+        GFM-style chat content: paragraphs, headings, strong, em, strikethrough, inline and fenced
+        code (fenced code has a copy button), nested lists, blockquotes, tables, rules and links.
+        Links open in a new tab and only http, https and mailto are linked. Raw tags stay literal
+        text. The output is React nodes, never HTML. Size and colour come from the parent.
       </p>
 
       <Demo title="Block" stack code={`<Markdown>{comment}</Markdown>`}>

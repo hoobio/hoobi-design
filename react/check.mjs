@@ -13,6 +13,7 @@ const MONO_SITES = new Set([
   'CopyField.tsx',
   'CronInput.tsx',
   'Input.tsx',
+  'Markdown.tsx',
   'SecretField.tsx',
 ]);
 const src = readdirSync('src').filter((f) => f.endsWith('.tsx'));
