@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.71.0](https://github.com/hoobio/hoobi-design/compare/v0.70.0...v0.71.0) (2026-12-18)
+
+
+### Features
+
+* **combobox:** ✨ add autoFocus, honoured by FormDialog on open ([c14d5c5](https://github.com/hoobio/hoobi-design/commit/c14d5c55233d02f03ff4f57eb749a2545b4468c3))
+
 ## [0.70.0](https://github.com/hoobio/hoobi-design/compare/v0.69.0...v0.70.0) (2026-12-18)
 
 
