@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.70.0](https://github.com/hoobio/hoobi-design/compare/v0.69.0...v0.70.0) (2026-12-18)
+
+
+### Features
+
+* **toast:** ✨ add a top placement to Toaster for apps with a composer on the bottom edge ([c6cce46](https://github.com/hoobio/hoobi-design/commit/c6cce463e79fb1f795173cab39dbaea7aed81c2d))
+
+
+### Bug Fixes
+
+* **tooltip:** 🐛 take no Tab stop of its own over a focusable child ([94edb42](https://github.com/hoobio/hoobi-design/commit/94edb426499e8017d869c2914eb415bb2108eb8e))
+
 ## [0.69.0](https://github.com/hoobio/hoobi-design/compare/v0.68.1...v0.69.0) (2026-12-18)
 
 
