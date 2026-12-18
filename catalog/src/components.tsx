@@ -1369,6 +1369,33 @@ export function PageHeaderPage() {
         </div>
       </Demo>
 
+      <Demo
+        title="Many actions"
+        note="The actions slot never grows past the row: on a narrow screen it drops below the title and its controls wrap."
+        stack
+        code={`<PageHeader
+  title="claude-session-manager"
+  actions={labels.map((label) => (
+    <Button key={label} size="sm" variant="secondary">{label}</Button>
+  ))}
+/>`}
+      >
+        <PageHeader
+          className="w-full"
+          title="claude-session-manager"
+          meta="D:\claude-session-manager"
+          actions={
+            <>
+              {['Rename', 'Fork', 'Restart', 'Compact', 'Export', 'Archive'].map((label) => (
+                <Button key={label} size="sm" variant="secondary">
+                  {label}
+                </Button>
+              ))}
+            </>
+          }
+        />
+      </Demo>
+
       <Props
         rows={[
           [

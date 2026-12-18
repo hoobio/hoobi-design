@@ -59,7 +59,7 @@ export function PageHeader({
               {center}
             </div>
           ) : null}
-          {actions ? <span className="flex shrink-0 items-center gap-3">{actions}</span> : null}
+          {actions ? <span className="flex max-w-full shrink-0 flex-wrap items-center gap-3">{actions}</span> : null}
         </div>
       </div>
     </div>
