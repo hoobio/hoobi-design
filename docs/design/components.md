@@ -22,7 +22,7 @@ holds further controls and renders under the card only while it is selected; `di
 the card's tooltip), Delta (a Badge for a signed change: `+` success, `−` danger, `±` neutral at
 zero, `invert` for lower-is-better),
 Toast (one `Toaster` mounted at the root plus a module-level `toast()` - no context, because
-the caller is usually a poll or a socket, not a component),
+the caller is usually a poll or a socket, not a component; `placement="top"` pins the stack under the top bar and drops toasts in from above, for an app whose pages keep a composer on the bottom edge),
 Notice (state news that outranks a toast: centred, mirage-backed, up until the state changes; the title and the children share one wrapping row, so a short message is one line),
 Rating, ChipInput (chips + an inline query + suggestions Tab takes), Stat (the Card variant for one
 number; StatStrip slices a row of them into one surface), BarList (label / toned track / tabular readout, not a chart library),

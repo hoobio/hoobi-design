@@ -2181,9 +2181,11 @@ export function ToasterPage() {
       <Import names="Toaster, toast" />
       <Demo
         title="One Toaster, mounted once"
-        note="A module-level store, so a poll callback or a socket message can raise one without a component to hang a hook off. Three at most, newest at the bottom, bottom-right here and full width along the bottom edge on a phone."
+        note="A module-level store, so a poll callback or a socket message can raise one without a component to hang a hook off. Three at most, newest at the bottom, bottom-right here and full width along the bottom edge on a phone. placement top pins the stack under the top bar instead, for an app with a composer on the bottom edge."
         code={`// once, near the root
 <Toaster />
+// or, when every page keeps a composer on the bottom edge
+<Toaster placement="top" />
 
 // anywhere at all
 toast({ title: 'Issue 12 resolved', description: 'The replacement imported cleanly.' });`}

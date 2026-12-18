@@ -198,16 +198,25 @@ function ToastItem({ record }: { record: ToastRecord }) {
   );
 }
 
+export type ToasterPlacement = 'bottom' | 'top';
+
 export interface ToasterProps {
+  /** top pins the stack under the 48px top bar, for pages whose bottom edge holds a composer. */
+  placement?: ToasterPlacement;
   className?: string;
 }
+
+const PLACEMENTS: Record<ToasterPlacement, string> = {
+  bottom: 'top-auto bottom-0 pb-[calc(12px+env(safe-area-inset-bottom))]',
+  top: 'top-12 bottom-auto [--toast-shift:-8px]',
+};
 
 /**
  * Mount once, near the root. Bottom-right on a desktop where the corner is dead space;
  * full width along the bottom edge on a phone, above the home indicator, since a
  * 320px card in the corner of a 360px screen leaves almost no margin either side.
  */
-export function Toaster({ className }: ToasterProps) {
+export function Toaster({ placement = 'bottom', className }: ToasterProps) {
   const items = useSyncExternalStore(
     subscribe,
     () => records,
@@ -235,11 +244,11 @@ export function Toaster({ className }: ToasterProps) {
       // Not aria-live: each toast has its own role, so the region must not announce
       // a second time. pointer-events-none lets the page take clicks through the gaps.
       className={cx(
-        'pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col gap-2 p-3',
-        'pb-[calc(12px+env(safe-area-inset-bottom))] md:left-auto md:w-90 md:p-4',
-        // Cancels the UA styling the top-layer `popover` attribute brings: its `inset: 0` top,
+        'pointer-events-none fixed inset-x-0 z-50 flex flex-col gap-2 p-3 md:left-auto md:w-90 md:p-4',
+        PLACEMENTS[placement],
+        // Cancels the UA styling the top-layer `popover` attribute brings: its `inset: 0`,
         // `fit-content` width, auto margin, default border, opaque fill and scroll container.
-        'top-auto m-0 w-full overflow-visible border-0 bg-transparent',
+        'm-0 w-full overflow-visible border-0 bg-transparent',
         className,
       )}
     >

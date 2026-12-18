@@ -675,7 +675,7 @@
   @keyframes toast-in {
     from {
       opacity: 0;
-      translate: 0 8px;
+      translate: 0 var(--toast-shift, 8px);
     }
   }
   .toast-out {
@@ -684,7 +684,7 @@
   @keyframes toast-out {
     to {
       opacity: 0;
-      translate: 0 8px;
+      translate: 0 var(--toast-shift, 8px);
     }
   }
 
