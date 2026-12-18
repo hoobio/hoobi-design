@@ -575,6 +575,9 @@ export function ShellPage() {
         <Shell.Item as={NavLink} to="/settings/connections" label="Connections" active />
         <Shell.Item as={NavLink} to="/settings/logs" label="Logs" />
       </Shell.Item>
+      <Shell.Item as="div" icon={<ServerIcon />} label="agents" meta={<Badge tone="success" dot appearance="text" />}>
+        <Shell.Item as="div" label="Workstation" detail="HTTPS · seen 2s ago" tooltip="Online" meta={<Badge tone="success" dot appearance="text" />} />
+      </Shell.Item>
     </>
   }
   navFooter={<Shell.User name="hoobi" detail="admin" onClick={openAccount} />}
@@ -714,9 +717,9 @@ export function ShellPage() {
           ],
           [
             'Shell.Item',
-            'as, icon, label, active, meta, href|to...',
+            'as, icon, label, active, meta, detail, tooltip, children, href|to...',
             '',
-            'One nav row. as swaps the element (router Link). Rail shows the icon or the initial, with the label as a tooltip; top mode renders a chip with an underline. meta is a right-aligned trailing slot (a Badge, a count), hidden on the collapsed rail like the label.',
+            'One nav row. as swaps the element (router Link). Rail shows the icon or the initial, with the label as a tooltip; top mode renders a chip with an underline. meta is a right-aligned trailing slot (a Badge, a count), hidden on the collapsed rail like the label. children make it an expander: the row toggles them, the chevron follows meta. Sub-items take meta, a detail line and a tooltip.',
           ],
           [
             'Shell.Group',

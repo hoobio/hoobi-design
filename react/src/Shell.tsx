@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ElementType,
   type HTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
@@ -591,7 +592,11 @@ export interface ShellItemProps extends HTMLAttributes<HTMLElement> {
   active?: boolean;
   /** Right-aligned after the label - a Badge, a count. Hidden on the collapsed rail like the label. */
   meta?: ReactNode;
-  /** Sub-items (Shell.Item without icons): an accordion under this row, open while the item is active and togglable from its chevron. Not rendered on the collapsed rail or in top mode. */
+  /** Second line under the label on a sub-item row, in the caption style. */
+  detail?: string;
+  /** House tooltip on the row. The collapsed rail shows the label instead. */
+  tooltip?: string;
+  /** Sub-items (Shell.Item without icons): an accordion under this row, open while the item is active and togglable from the row. Not rendered on the collapsed rail or in top mode. */
   children?: ReactNode;
   [key: string]: unknown;
 }
@@ -608,6 +613,8 @@ function ShellItem({
   label,
   active = false,
   meta,
+  detail,
+  tooltip,
   children,
   className,
   onClick,
@@ -617,29 +624,45 @@ function ShellItem({
   const area = useContext(NavAreaContext);
   const railed = area === 'side' && collapsed;
   const Comp: ElementType = as ?? 'a';
-  // Arriving on the item opens it; a chevron press is remembered until the next arrival.
+  // Arriving on the item opens it; a row press is remembered until the next arrival.
   const [toggled, setToggled] = useState<boolean | null>(null);
   useEffect(() => {
     setToggled(null);
   }, [active]);
   const open = toggled ?? active;
+  const expandable = Boolean(children) && !railed && area !== 'top';
+  const navigates = rest.href !== undefined || rest.to !== undefined;
   // Only picking a destination closes the overlay; nothing else in the pane does.
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     onClick?.(e);
-    if (area === 'overlay') closeOverlay();
+    if (expandable) setToggled(!open);
+    if (area === 'overlay' && (!expandable || navigates)) closeOverlay();
   };
+  const toggleProps =
+    expandable && !navigates
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          onKeyDown: (e: ReactKeyboardEvent<HTMLElement>) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            setToggled(!open);
+          },
+        }
+      : null;
 
   if (area === 'nested') {
     return (
       <Comp
         aria-current={active ? 'page' : undefined}
         className={cx(
-          'relative flex h-8 items-center rounded-control px-3 text-[max(0.8333rem,14px)] whitespace-nowrap pointer-coarse:min-h-11',
+          'relative flex min-h-8 items-center gap-2 rounded-control px-3 py-1 whitespace-nowrap pointer-coarse:min-h-11',
           active ? 'bg-surface text-text' : 'text-text-dim hover:bg-surface hover:text-text',
           className,
         )}
         onClick={handleClick}
         {...rest}
+        {...tipAnchor(tooltip, 'right')}
       >
         <span
           aria-hidden
@@ -648,7 +671,11 @@ function ShellItem({
             active ? 'opacity-100' : 'opacity-0',
           )}
         />
-        {label}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-[max(0.8333rem,14px)]">{label}</span>
+          {detail ? <span className="truncate text-caption text-text-mute">{detail}</span> : null}
+        </span>
+        {meta ? <span className="flex shrink-0 items-center">{meta}</span> : null}
       </Comp>
     );
   }
@@ -689,7 +716,9 @@ function ShellItem({
       )}
       onClick={handleClick}
       {...rest}
-      {...(railed ? sideTip(label) : null)}
+      {...toggleProps}
+      {...(expandable ? { 'aria-expanded': open } : null)}
+      {...(railed ? sideTip(label) : tipAnchor(tooltip, 'right'))}
     >
       {/* The WinUI selection pill: a 3px accent bar on the item's left edge. */}
       <span
@@ -710,42 +739,46 @@ function ShellItem({
       >
         {label}
       </span>
-      {meta ? (
+      {meta || expandable ? (
         <span
           className={cx(
-            'flex shrink-0 items-center transition-opacity',
+            'flex shrink-0 items-center gap-2 transition-opacity',
             railed ? 'opacity-0' : 'opacity-100',
           )}
         >
           {meta}
+          {expandable ? (
+            <ChevronIcon
+              aria-hidden
+              className={cx(
+                'size-4 text-text-mute transition-transform duration-250 ease-standard',
+                open && 'rotate-90',
+              )}
+            />
+          ) : null}
         </span>
       ) : null}
     </Comp>
   );
-  if (!children || railed) return row;
+  if (!expandable) return row;
   return (
     <div className="flex flex-col">
-      <div className="relative">
-        {row}
-        <button
-          type="button"
-          aria-label={open ? `Collapse ${label}` : `Expand ${label}`}
-          aria-expanded={open}
-          onClick={() => {
-            setToggled(!open);
-          }}
-          className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 items-center justify-center rounded-control text-text-mute hover:bg-surface-raised hover:text-text"
-        >
-          <ChevronIcon
-            className={cx('size-4 transition-transform duration-150', open && 'rotate-90')}
-          />
-        </button>
+      {row}
+      <div
+        aria-hidden={!open}
+        inert={!open}
+        className={cx(
+          'grid transition-[grid-template-rows,opacity] duration-250 ease-decelerate',
+          open ? 'opacity-100' : 'opacity-0',
+        )}
+        style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+      >
+        <div className="overflow-hidden">
+          <NavAreaContext.Provider value="nested">
+            <div className="flex flex-col gap-0.5 py-1 pl-4">{children}</div>
+          </NavAreaContext.Provider>
+        </div>
       </div>
-      {open ? (
-        <NavAreaContext.Provider value="nested">
-          <div className="flex flex-col gap-0.5 py-1 pl-4">{children}</div>
-        </NavAreaContext.Provider>
-      ) : null}
     </div>
   );
 }
