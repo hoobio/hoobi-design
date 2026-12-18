@@ -671,7 +671,7 @@ function ShellItem({
             active ? 'opacity-100' : 'opacity-0',
           )}
         />
-        <span className="flex min-w-0 flex-1 flex-col">
+        <span className="flex min-w-0 flex-1 flex-col text-left">
           <span className="truncate text-[max(0.8333rem,14px)]">{label}</span>
           {detail ? <span className="truncate text-caption text-text-mute">{detail}</span> : null}
         </span>

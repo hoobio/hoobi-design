@@ -45,4 +45,5 @@ test('a sub-item renders meta, a detail line and a house tooltip', () => {
   assert.match(out, /HTTPS · seen 2s ago/);
   assert.match(out, /data-tip="online"/);
   assert.match(out, /id="sub-dot"/);
+  assert.match(out, /flex-col text-left/);
 });
