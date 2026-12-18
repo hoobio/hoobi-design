@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.69.0](https://github.com/hoobio/hoobi-design/compare/v0.68.1...v0.69.0) (2026-12-18)
+
+
+### Features
+
+* **menu:** ✨ add a disabled style and a description line to Menu.Item ([010c2d4](https://github.com/hoobio/hoobi-design/commit/010c2d4eafe123a78b04b100d6a474b9261c746d))
+
 ## [0.68.1](https://github.com/hoobio/hoobi-design/compare/v0.68.0...v0.68.1) (2026-12-18)
 
 
