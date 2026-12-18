@@ -26,7 +26,8 @@ export function tipPosition(
 let box: HTMLDivElement | undefined;
 let anchor: HTMLElement | undefined;
 let lower = (): void => undefined;
-let described = false;
+let about: HTMLElement | undefined;
+let described: HTMLElement | undefined;
 let watch: MutationObserver | undefined;
 
 function tipOf(target: EventTarget | null): HTMLElement | undefined {
@@ -37,14 +38,15 @@ function tipOf(target: EventTarget | null): HTMLElement | undefined {
 
 export function hideTip(): void {
   if (!anchor) return;
-  if (described) anchor.removeAttribute('aria-describedby');
+  described?.removeAttribute('aria-describedby');
+  described = undefined;
   anchor = undefined;
   watch?.disconnect();
   lower();
   box?.remove();
 }
 
-export function showTip(el: HTMLElement): void {
+export function showTip(el: HTMLElement, subject: HTMLElement = el): void {
   hideTip();
   const text = el.dataset.tip;
   if (!text) return;
@@ -52,8 +54,11 @@ export function showTip(el: HTMLElement): void {
   box.setAttribute('role', 'tooltip');
   box.textContent = text;
   anchor = el;
-  described = !el.hasAttribute('aria-describedby') && !el.hasAttribute('aria-description');
-  if (described) el.setAttribute('aria-describedby', box.id);
+  about = subject;
+  if (!subject.hasAttribute('aria-describedby') && !subject.hasAttribute('aria-description')) {
+    described = subject;
+    subject.setAttribute('aria-describedby', box.id);
+  }
   document.body.append(box);
   lower = raiseFlyout(box);
   const right = el.dataset.tipPlace === 'right';
@@ -72,7 +77,7 @@ export function showTip(el: HTMLElement): void {
   watch ??= new MutationObserver(() => {
     if (anchor && (!anchor.isConnected || anchor.dataset.tip !== box?.textContent)) {
       const still = anchor.isConnected && anchor.dataset.tip ? anchor : undefined;
-      if (still) showTip(still);
+      if (still) showTip(still, about);
       else hideTip();
     }
   });
@@ -91,11 +96,12 @@ if (typeof document !== 'undefined' && !document.documentElement.hasAttribute('d
     if (!(e.relatedTarget instanceof Node && anchor.contains(e.relatedTarget))) hideTip();
   });
   document.addEventListener('focusin', (e) => {
-    if (e.target instanceof HTMLElement && e.target.matches('[data-tip]:focus-visible'))
-      showTip(e.target);
+    if (!(e.target instanceof HTMLElement) || !e.target.matches(':focus-visible')) return;
+    const el = tipOf(e.target);
+    if (el && (el === e.target || !el.hasAttribute('tabindex'))) showTip(el, e.target);
   });
   document.addEventListener('focusout', (e) => {
-    if (e.target === anchor) hideTip();
+    if (anchor && e.target instanceof Node && anchor.contains(e.target)) hideTip();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hideTip();

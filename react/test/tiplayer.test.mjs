@@ -57,6 +57,7 @@ class Element extends Node {
   }
   matches(sel) {
     if (sel === ':popover-open') return this.open;
+    if (sel === ':focus-visible') return this.focused === true;
     if (sel.startsWith('[data-tip]')) return 'tip' in this.dataset;
     return false;
   }
@@ -146,4 +147,30 @@ test('Escape hides the tip and an SVG data-tip gets none', () => {
     false,
   );
   hideTip();
+});
+
+test('focus on a button inside a wrapper without a tab stop shows the tip and describes the button', () => {
+  const wrap = new HTMLElement('span');
+  wrap.dataset.tip = 'Close pane';
+  const button = new HTMLElement('button');
+  button.focused = true;
+  wrap.append(button);
+  body.append(wrap);
+
+  listeners.focusin({ target: button });
+  const tip = body.children.find((c) => c.className === 'tip-layer');
+  assert.equal(tip?.textContent, 'Close pane');
+  assert.equal(button.getAttribute('aria-describedby'), tip.id);
+  assert.equal(wrap.hasAttribute('aria-describedby'), false);
+
+  listeners.focusout({ target: button });
+  assert.equal(tip.parentElement, null);
+  assert.equal(button.hasAttribute('aria-describedby'), false);
+
+  wrap.setAttribute('tabindex', '0');
+  listeners.focusin({ target: button });
+  assert.equal(
+    body.children.some((c) => c.className === 'tip-layer'),
+    false,
+  );
 });
