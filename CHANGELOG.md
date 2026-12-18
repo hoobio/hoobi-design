@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.68.0](https://github.com/hoobio/hoobi-design/compare/v0.67.0...v0.68.0) (2026-12-18)
+
+
+### Features
+
+* **shell:** ✨ animate the expandable nav item, toggle it from its row and give sub-items meta, detail and tooltip ([8400ed4](https://github.com/hoobio/hoobi-design/commit/8400ed4e06b3393f8e7b5909fcd053f189bda4e7))
+
 ## [0.67.0](https://github.com/hoobio/hoobi-design/compare/v0.66.4...v0.67.0) (2026-12-18)
 
 
