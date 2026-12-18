@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.67.0](https://github.com/hoobio/hoobi-design/compare/v0.66.4...v0.67.0) (2026-12-18)
+
+
+### Features
+
+* **alert:** ✨ optional onDismiss close button ([1359ffe](https://github.com/hoobio/hoobi-design/commit/1359ffef6a995c7e1003739708f93e1b3a15df5d))
+
 ## [0.66.4](https://github.com/hoobio/hoobi-design/compare/v0.66.3...v0.66.4) (2026-12-17)
 
 
