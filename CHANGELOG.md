@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.68.1](https://github.com/hoobio/hoobi-design/compare/v0.68.0...v0.68.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **shell:** 🐛 left-align sub-item text when the row renders as a button ([612084d](https://github.com/hoobio/hoobi-design/commit/612084d54f113ce44a576ceb1292bdf0318bfb02))
+
 ## [0.68.0](https://github.com/hoobio/hoobi-design/compare/v0.67.0...v0.68.0) (2026-12-18)
 
 
