@@ -49,6 +49,8 @@ export interface MenuItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Trailing control on the row - its own button, so its clicks never reach the row. */
   action?: ReactNode;
   gutter?: boolean;
+  /** Second line under the label in smaller muted text, such as why the row is disabled. */
+  description?: ReactNode;
 }
 
 export interface MenuSubProps {
@@ -69,7 +71,9 @@ export interface MenuDividerProps {
   className?: string;
 }
 
-const ROW = 'flex h-10 w-full items-center gap-3 rounded-control px-3 text-caption';
+const ROW_BASE = 'flex w-full items-center gap-3 rounded-control px-3 text-caption';
+const ROW = `${ROW_BASE} h-10`;
+const ROW_WITH_DESCRIPTION = `${ROW_BASE} min-h-10 py-1.5`;
 const PANEL =
   'mirage-flyout fixed z-50 w-56 max-w-[calc(100vw-2rem)] rounded-panel p-1 shadow-flyout';
 const SUBMENU_HOVER_DELAY_MS = 200;
@@ -157,6 +161,8 @@ export function MenuItem({
   tone = 'neutral',
   action,
   gutter,
+  description,
+  disabled,
   className,
   children,
   onClick,
@@ -171,9 +177,11 @@ export function MenuItem({
   const interactive = onClick !== undefined;
   const rowClass = cx(
     // caption size: a flyout is a 216px pane of controls, sized for quick scanning.
-    ROW,
-    tone === 'danger' ? 'text-danger' : 'text-text',
-    interactive && (tone === 'danger' ? 'hover:bg-danger/15' : 'hover:bg-surface'),
+    description === undefined ? ROW : ROW_WITH_DESCRIPTION,
+    disabled ? 'cursor-not-allowed text-text-mute' : tone === 'danger' ? 'text-danger' : 'text-text',
+    interactive &&
+      !disabled &&
+      (tone === 'danger' ? 'hover:bg-danger/15' : 'hover:bg-surface'),
     // Clears a ghost sm action ("unlink") so a long label truncates instead of colliding.
     action ? 'pr-16' : undefined,
     className,
@@ -181,12 +189,21 @@ export function MenuItem({
   const inner = (
     <>
       <RowIcon icon={icon} gutter={gutter} />
-      <span className="min-w-0 flex-1 truncate text-left">{children}</span>
+      {description === undefined ? (
+        <span className="min-w-0 flex-1 truncate text-left">{children}</span>
+      ) : (
+        <span className="min-w-0 flex-1 text-left">
+          <span className="block truncate">{children}</span>
+          <span className="block text-caption-small text-text-mute">{description}</span>
+        </span>
+      )}
     </>
   );
   const row = interactive ? (
     <button
       type="button"
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
       onClick={(e) => {
         close();
         onClick(e);

@@ -3898,6 +3898,44 @@ export function MenuPage() {
       </Demo>
 
       <Demo
+        title="Disabled rows and descriptions"
+        note="A disabled row is muted, has no hover fill, shows the not-allowed cursor and cannot be selected. description adds a second line in smaller muted text under the label, so a disabled row can say why. Keep title as well for hover."
+        code={`<Menu label="Process">
+  <Menu.Item onClick={stop}>Stop</Menu.Item>
+  <Menu.Item
+    disabled
+    onClick={restart}
+    title="Not available for VS Code sessions"
+    description="Not available for VS Code sessions"
+  >
+    Restart
+  </Menu.Item>
+  <Menu.Item icon={<KeyIcon />} onClick={copyKey} description="Copies to the clipboard">
+    Copy API key
+  </Menu.Item>
+</Menu>`}
+      >
+        <Menu label="Process">
+          <Menu.Item onClick={() => undefined}>Stop</Menu.Item>
+          <Menu.Item
+            disabled
+            title="Not available for VS Code sessions"
+            description="Not available for VS Code sessions"
+            onClick={() => undefined}
+          >
+            Restart
+          </Menu.Item>
+          <Menu.Item
+            icon={<KeyIcon />}
+            onClick={() => undefined}
+            description="Copies to the clipboard"
+          >
+            Copy API key
+          </Menu.Item>
+        </Menu>
+      </Demo>
+
+      <Demo
         title="Submenus"
         note="Menu.Sub is a row that opens its own rows, nested to any depth. With a mouse it opens on hover after 200ms, or at once on a click; Enter or ArrowRight opens it from the keyboard and moves focus into it, and ArrowLeft or Escape closes one level and returns focus to the row. The panel cascades to the right of its parent, flips to the left at the viewport edge and is clamped on screen. On a touch screen or below 40rem the submenu replaces the rows in place, under a back row that names it. Selecting any item closes the whole menu."
         code={`<Menu label="Load preset">
