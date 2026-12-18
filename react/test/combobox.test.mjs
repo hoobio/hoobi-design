@@ -21,6 +21,11 @@ const html = (extra) =>
     createElement(Combobox, { label: 'Member', options, onChange() {}, ...extra }),
   );
 
+test('autoFocus marks the field so a FormDialog can focus it on open', () => {
+  assert.match(html({ autoFocus: true }), /<input[^>]*data-autofocus=""/);
+  assert.doesNotMatch(html({}), /data-autofocus/);
+});
+
 test('the closed field is a collapsed text combobox showing the selected label', () => {
   const out = html({ value: 'thrall' });
   assert.match(out, /<input[^>]*role="combobox"/);

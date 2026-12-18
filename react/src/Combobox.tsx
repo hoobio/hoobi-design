@@ -36,6 +36,8 @@ interface ComboboxBaseProps {
   error?: ReactNode;
   hideLabel?: boolean;
   placeholder?: string;
+  /** Focus the field on mount. In a FormDialog it wins over the first field once the dialog opens. */
+  autoFocus?: boolean;
   disabled?: boolean;
   id?: string;
   'aria-label'?: string;
@@ -99,6 +101,7 @@ export function Combobox(props: ComboboxProps) {
     error,
     hideLabel = false,
     placeholder,
+    autoFocus,
     disabled,
     id,
     'aria-label': ariaLabel,
@@ -272,6 +275,8 @@ export function Combobox(props: ComboboxProps) {
           type="text"
           role="combobox"
           autoComplete="off"
+          autoFocus={autoFocus}
+          data-autofocus={autoFocus ? '' : undefined}
           aria-label={ariaLabel}
           aria-autocomplete="list"
           aria-expanded={open}

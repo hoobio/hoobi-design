@@ -89,11 +89,13 @@ export function FormDialog({
   // overwritten a moment later, and the person types into nothing.
   useEffect(() => {
     if (!open) return;
-    formRef.current
-      ?.querySelector<HTMLElement>(
+    const form = formRef.current;
+    (
+      form?.querySelector<HTMLElement>('[data-autofocus]:not([disabled])') ??
+      form?.querySelector<HTMLElement>(
         'input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled])',
       )
-      ?.focus();
+    )?.focus();
   }, [open]);
 
   const pending = busy || running;
