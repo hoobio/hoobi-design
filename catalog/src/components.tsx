@@ -1524,6 +1524,19 @@ export function AlertPage() {
         <Alert tone="info">No title, body only.</Alert>
       </Demo>
 
+      <Demo
+        title="Dismissible"
+        note="onDismiss adds a close button aligned to the first line."
+        stack
+        code={`<Alert tone="warn" title="Usage at 92%" onDismiss={() => hide()}>
+  Resets in 2 hours.
+</Alert>`}
+      >
+        <Alert tone="warn" title="Usage at 92%" onDismiss={() => undefined}>
+          Resets in 2 hours.
+        </Alert>
+      </Demo>
+
       <Props
         rows={[
           [
@@ -1533,6 +1546,8 @@ export function AlertPage() {
             'Also picks the ARIA role: danger is alert, the rest are status.',
           ],
           ['title', 'ReactNode', '', 'Body-strong line above the children.'],
+          ['onDismiss', '() => void', '', 'Adds a close button; omitted renders none.'],
+          ['dismissLabel', 'string', `'Dismiss'`, 'Accessible name of the close button.'],
           ['...rest', 'HTMLAttributes<HTMLDivElement> (minus title)', '', 'id, className, aria-*.'],
         ]}
       />
