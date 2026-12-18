@@ -1,6 +1,6 @@
 {
   "name": "@hoobi/design",
-  "version": "0.67.0",
+  "version": "0.68.0",
   "description": "Ayu Mirage dark-only React components and design tokens for Hoobi apps.",
   "type": "module",
   "license": "MIT",
