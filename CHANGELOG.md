@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.71.1](https://github.com/hoobio/hoobi-design/compare/v0.71.0...v0.71.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **page-header:** 🐛 wrap the actions slot inside the row on narrow screens ([f773756](https://github.com/hoobio/hoobi-design/commit/f773756e64761868925e5328466613d8acd2a158))
+
 ## [0.71.0](https://github.com/hoobio/hoobi-design/compare/v0.70.0...v0.71.0) (2026-12-18)
 
 
