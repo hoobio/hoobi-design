@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.75.0](https://github.com/hoobio/hoobi-design/compare/v0.74.1...v0.75.0) (2026-12-19)
+
+
+### Features
+
+* **card:** ✨ add wrapActions so actions drop under the title on narrow cards ([b0e77e1](https://github.com/hoobio/hoobi-design/commit/b0e77e1981f4ef4e672651ece1f3d6644428fa62))
+
 ## [0.74.1](https://github.com/hoobio/hoobi-design/compare/v0.74.0...v0.74.1) (2026-12-19)
 
 
