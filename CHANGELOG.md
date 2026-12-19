@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.74.1](https://github.com/hoobio/hoobi-design/compare/v0.74.0...v0.74.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **modal:** 🐛 make the Modal close and Toast dismiss buttons 44px squares under a coarse pointer ([19236c3](https://github.com/hoobio/hoobi-design/commit/19236c3ba6d0649c77a5c90f57f4940043b8b55b))
+
 ## [0.74.0](https://github.com/hoobio/hoobi-design/compare/v0.73.0...v0.74.0) (2026-12-19)
 
 
