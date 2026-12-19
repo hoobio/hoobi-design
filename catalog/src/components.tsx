@@ -5012,10 +5012,26 @@ export function MarkdownPage() {
         </Markdown>
       </Demo>
 
+      <Demo
+        title="size caption"
+        note="Dense chat transcripts: text at caption, headings at body and caption, tables at caption and code blocks at caption-small."
+        code={`<Markdown size="caption">{comment}</Markdown>`}
+      >
+        <div className="w-full max-w-[32rem] rounded-panel bg-surface-raised p-3 text-text">
+          <Markdown size="caption">{MARKDOWN_SAMPLE}</Markdown>
+        </div>
+      </Demo>
+
       <Props
         rows={[
           ['children', 'string', 'required', 'The text, as written.'],
           ['inline', 'boolean', 'false', 'A span with inline formatting only.'],
+          [
+            'size',
+            "'body' | 'caption'",
+            "'body'",
+            'Body inherits the parent size. Caption sets text-caption and scales headings, tables and code blocks with it.',
+          ],
           ['className', 'string', '-', 'On the root: a div, or the span when inline.'],
         ]}
       />

@@ -7,6 +7,8 @@ export interface MarkdownProps {
   children: string;
   /** Inline formatting only, in a span: for a label or any other one-line slot. */
   inline?: boolean;
+  /** Caption sets the text one step smaller and scales headings, tables and code blocks with it. */
+  size?: 'body' | 'caption';
   className?: string;
 }
 
@@ -353,15 +355,37 @@ const LINK_CLASS =
   'text-accent-blue underline underline-offset-2 hover:text-accent-cyan [:where(.bg-accent-fill,.bg-accent)_&]:text-current [:where(.bg-accent-fill,.bg-accent)_&]:hover:text-current';
 const QUOTE_TEXT_CLASS = 'text-current/85 [:where(.bg-accent-fill,.bg-accent)_&]:text-current';
 const CODE_BG_CLASS = 'bg-chip/60';
-const HEADING_CLASS = [
-  '',
-  'text-body-large',
-  'text-body-large',
-  'text-body',
-  'text-body',
-  'text-body',
-  'text-body',
-];
+const SIZES = {
+  body: {
+    root: '',
+    heading: [
+      '',
+      'text-body-large',
+      'text-body-large',
+      'text-body',
+      'text-body',
+      'text-body',
+      'text-body',
+    ],
+    code: 'text-caption',
+    table: 'text-body',
+  },
+  caption: {
+    root: 'text-caption',
+    heading: [
+      '',
+      'text-body',
+      'text-body',
+      'text-caption',
+      'text-caption',
+      'text-caption',
+      'text-caption',
+    ],
+    code: 'text-caption-small',
+    table: 'text-caption',
+  },
+};
+type Scale = (typeof SIZES)['body'];
 
 function render(nodes: Inline[]): ReactNode[] {
   return nodes.map((node, i) => {
@@ -447,14 +471,15 @@ function CopyCode({ code }: { code: string }) {
   );
 }
 
-function renderBlock(block: Block, key: number): ReactNode {
+function renderBlock(block: Block, key: number, scale: Scale): ReactNode {
+  const renderChild = (child: Block, k: number) => renderBlock(child, k, scale);
   switch (block.tag) {
     case 'p':
       return <p key={key}>{lines(block.lines)}</p>;
     case 'h': {
       const Tag = `h${String(block.level)}` as 'h1';
       return (
-        <Tag key={key} className={cx('font-semibold', HEADING_CLASS[block.level])}>
+        <Tag key={key} className={cx('font-semibold', scale.heading[block.level])}>
           {render(block.content)}
         </Tag>
       );
@@ -466,7 +491,12 @@ function renderBlock(block: Block, key: number): ReactNode {
             <span className="font-mono text-caption-small text-current/70">{block.lang}</span>
             <CopyCode code={block.code} />
           </div>
-          <pre className="styled-scrollbar overflow-x-auto px-3 pt-1 pb-3 font-mono text-caption whitespace-pre">
+          <pre
+            className={cx(
+              'styled-scrollbar overflow-x-auto px-3 pt-1 pb-3 font-mono whitespace-pre',
+              scale.code,
+            )}
+          >
             <code>{block.code}</code>
           </pre>
         </div>
@@ -482,13 +512,13 @@ function renderBlock(block: Block, key: number): ReactNode {
             QUOTE_TEXT_CLASS,
           )}
         >
-          {block.blocks.map(renderBlock)}
+          {block.blocks.map(renderChild)}
         </blockquote>
       );
     case 'table':
       return (
         <div key={key} className="styled-scrollbar max-w-full overflow-x-auto">
-          <table className="w-full border-collapse text-body">
+          <table className={cx('w-full border-collapse', scale.table)}>
             <thead>
               <tr>
                 {block.head.map((cell, c) => (
@@ -531,8 +561,8 @@ function renderBlock(block: Block, key: number): ReactNode {
             const [head, ...rest] = item;
             return (
               <li key={j}>
-                {head?.tag === 'p' ? lines(head.lines) : head ? renderBlock(head, 0) : null}
-                {rest.map(renderBlock)}
+                {head?.tag === 'p' ? lines(head.lines) : head ? renderChild(head, 0) : null}
+                {rest.map(renderChild)}
               </li>
             );
           })}
@@ -543,15 +573,20 @@ function renderBlock(block: Block, key: number): ReactNode {
 
 /**
  * Renders markdown as React nodes, never as HTML: raw tags stay literal text. Links open in a
- * new tab and only http, https and mailto destinations are linked. Size and colour inherit from
- * the parent.
+ * new tab and only http, https and mailto destinations are linked. Colour inherits from the
+ * parent, and so does size unless `size` is caption.
  */
-export function Markdown({ children, inline = false, className }: MarkdownProps) {
+export function Markdown({ children, inline = false, size = 'body', className }: MarkdownProps) {
   const blocks = parse(children.split(/\r?\n/));
+  const scale = SIZES[size];
   if (inline) {
-    return <span className={className}>{lines(blocks.flatMap(plain))}</span>;
+    return (
+      <span className={cx(scale.root, className) || undefined}>{lines(blocks.flatMap(plain))}</span>
+    );
   }
   return (
-    <div className={cx('flex min-w-0 flex-col gap-2', className)}>{blocks.map(renderBlock)}</div>
+    <div className={cx('flex min-w-0 flex-col gap-2', scale.root, className)}>
+      {blocks.map((block, key) => renderBlock(block, key, scale))}
+    </div>
   );
 }
