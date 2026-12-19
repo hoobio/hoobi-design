@@ -1164,6 +1164,49 @@ export function CardPage() {
         </Card>
       </Demo>
       <Demo
+        title="Actions that wrap under the title"
+        note="wrapActions gives the title a 16rem floor. When the actions leave it less, they move to their own row under the title and wrap there. Use it on cards with many badges or on a phone-width grid."
+        stack
+        code={`<Card
+  wrapActions
+  title="Release hoobi-design with the stacked card header and bump consumers"
+  actions={
+    <>
+      <Badge tone="danger">3 asks</Badge>
+      <Badge tone="accent" onClick={open}>2 agents</Badge>
+      <Badge tone="warn" dot>Approvals</Badge>
+      <Badge tone="neutral">#123456</Badge>
+      <Button size="sm" variant="ghost" aria-label="Mark done"><CheckIcon /></Button>
+    </>
+  }
+>
+  Body.
+</Card>`}
+      >
+        <Card
+          wrapActions
+          className="w-full max-w-[28rem]"
+          title="Release hoobi-design with the stacked card header and bump consumers"
+          actions={
+            <>
+              <Badge tone="danger">3 asks</Badge>
+              <Badge tone="accent" onClick={() => undefined}>
+                2 agents
+              </Badge>
+              <Badge tone="warn" dot>
+                Approvals
+              </Badge>
+              <Badge tone="neutral">#123456</Badge>
+              <Button size="sm" variant="ghost" aria-label="Mark done">
+                ✓
+              </Button>
+            </>
+          }
+        >
+          <p className="text-body text-text-dim">Body.</p>
+        </Card>
+      </Demo>
+      <Demo
         title="Anatomy"
         stack
         code={`<Card>Bare surface, no header.</Card>

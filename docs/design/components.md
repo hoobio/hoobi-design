@@ -116,7 +116,10 @@ surface's edges by default** by cancelling whatever padding the container publis
 `border-t border-bg` by hand is a Divider that has not been reached for yet.
 
 `Card` takes `padded={false}` for a sliced card: the body runs flush to the edges so content that
-bleeds its own hairlines (DescriptionList, a full-width list) can actually reach them. `Shell`
+bleeds its own hairlines (DescriptionList, a full-width list) can actually reach them. `wrapActions`
+gives the title a 16rem floor: when the actions leave it less, they drop to their own wrapping row
+under the title, start-aligned, so a phone or a card with many badges never squeezes the title to a
+word per line. Off, the header is unchanged. `Shell`
 injects a `markFavicon` tab icon - the InitialMark's hue and initial - when the document declares
 no icon of its own.
 
