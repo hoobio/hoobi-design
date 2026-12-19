@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.0](https://github.com/hoobio/hoobi-design/compare/v0.72.0...v0.73.0) (2026-12-19)
+
+
+### Features
+
+* **markdown:** ✨ add size caption for dense chat transcripts ([b261ad1](https://github.com/hoobio/hoobi-design/commit/b261ad136590198534eb989ec24639fd10be11d2))
+
 ## [0.72.0](https://github.com/hoobio/hoobi-design/compare/v0.71.1...v0.72.0) (2026-12-19)
 
 
