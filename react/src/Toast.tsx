@@ -190,7 +190,7 @@ function ToastItem({ record }: { record: ToastRecord }) {
         onClick={() => {
           startLeaving(record.id);
         }}
-        className="-mt-1 -mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-control border-0 bg-transparent text-body-large leading-none text-text-dim hover:bg-surface hover:text-text"
+        className="-mt-1 -mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-control border-0 bg-transparent text-body-large leading-none text-text-dim hover:bg-surface hover:text-text pointer-coarse:size-11"
       >
         &times;
       </button>

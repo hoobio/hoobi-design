@@ -34,6 +34,10 @@ test('Modal flush body has no padding and no scroll', () => {
   assert.match(html, /--pad:0px/);
 });
 
+test('Modal close button is a 44px square under a coarse pointer', () => {
+  assert.match(render({}), /aria-label="Close"[^>]*pointer-coarse:size-11/);
+});
+
 test('Button size icon is a square that grows to 44px under a coarse pointer', () => {
   const html = renderToStaticMarkup(
     createElement(Button, { size: 'icon', type: 'button', 'aria-label': 'Close' }, 'x'),
