@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.74.0](https://github.com/hoobio/hoobi-design/compare/v0.73.0...v0.74.0) (2026-12-19)
+
+
+### Features
+
+* **modal:** ✨ add size full, flush body and an icon-only Button size ([90a01d2](https://github.com/hoobio/hoobi-design/commit/90a01d2a8b13c5149dcef48dcf926221af0f832d))
+
 ## [0.73.0](https://github.com/hoobio/hoobi-design/compare/v0.72.0...v0.73.0) (2026-12-19)
 
 
