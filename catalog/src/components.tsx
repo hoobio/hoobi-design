@@ -1961,6 +1961,21 @@ export function ColumnSelectPage() {
       </Demo>
 
       <Demo
+        title="Caption detail"
+        note="detailSize caption draws the detail one step smaller than the label, for a choice whose detail is secondary, such as a resolved default and its reason."
+        code={`<ColumnSelect label="Suffix" detailSize="caption" options={options} value={suffix} onChange={setSuffix} />`}
+      >
+        <ColumnSelect
+          label="Suffix"
+          className="w-96 max-w-full"
+          detailSize="caption"
+          options={SUFFIX_OPTIONS}
+          value={suffix}
+          onChange={setSuffix}
+        />
+      </Demo>
+
+      <Demo
         title="Inside a list row"
         note="A hidden label, as in a picker row. The list opens in the top layer, so the row's own clipping does not cut it off."
         code={`<ColumnSelect label="Suffix for Bloodlust Breastplate" hideLabel options={options} value={suffix} onChange={setSuffix} />`}
@@ -1994,6 +2009,7 @@ export function ColumnSelectPage() {
           ['error', 'ReactNode', '', 'Validation failure, under the control.'],
           ['placeholder', 'string', '', 'Trigger text while nothing is selected.'],
           ['maxHeight', 'number | string', '24rem', 'Tallest the list grows before it scrolls.'],
+          ['detailSize', "'body' | 'caption'", "'body'", 'Caption draws the detail one step smaller than the label.'],
           ['className', 'string', '', 'Applied to the wrapper, not the trigger.'],
         ]}
       />

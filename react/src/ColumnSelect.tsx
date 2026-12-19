@@ -34,6 +34,8 @@ export interface ColumnSelectProps {
   id?: string;
   'aria-label'?: string;
   maxHeight?: number | string;
+  /** 'caption' draws the detail one step smaller than the label, as secondary text. */
+  detailSize?: 'body' | 'caption';
   className?: string;
 }
 
@@ -76,8 +78,10 @@ export function ColumnSelect({
   id,
   'aria-label': ariaLabel,
   maxHeight = FLYOUT_MAX_HEIGHT,
+  detailSize = 'body',
   className,
 }: ColumnSelectProps) {
+  const detailClass = cx('min-w-0 truncate text-text-dim', detailSize === 'caption' && 'text-caption');
   const fallbackId = useId();
   const triggerId = id ?? fallbackId;
   const listId = `${triggerId}-list`;
@@ -237,7 +241,7 @@ export function ColumnSelect({
         {current ? (
           <>
             <span className="shrink-0 whitespace-nowrap">{current.label}</span>
-            <span className="min-w-0 flex-1 truncate text-text-dim">{current.detail}</span>
+            <span className={cx(detailClass, 'flex-1')}>{current.detail}</span>
           </>
         ) : (
           <span className="min-w-0 flex-1 truncate text-text-mute">{placeholder}</span>
@@ -286,7 +290,7 @@ export function ColumnSelect({
               )}
             >
               <span className="whitespace-nowrap">{option.label}</span>
-              <span className="min-w-0 truncate text-text-dim">{option.detail}</span>
+              <span className={detailClass}>{option.detail}</span>
               <span className="text-right whitespace-nowrap tabular-nums">{option.trailing}</span>
             </div>
           ))}
