@@ -127,6 +127,23 @@ export function ButtonPage() {
       </Demo>
 
       <Demo
+        title="Icon only"
+        note="size icon is a 28px square with no side padding, for a glyph alone in a toolbar or header. Under pointer: coarse it grows to the 44px touch target. Always give it an aria-label."
+        code={`<Button size="icon" variant="ghost" aria-label="Close">&times;</Button>
+<Button size="icon" aria-label="Mark done">✓</Button>`}
+      >
+        <Button size="icon" variant="ghost" aria-label="Close">
+          &times;
+        </Button>
+        <Button size="icon" aria-label="Mark done">
+          ✓
+        </Button>
+        <Button size="icon" variant="primary" aria-label="Approve">
+          ✓
+        </Button>
+      </Demo>
+
+      <Demo
         title="Matrix"
         stack
         code={`{(['primary', 'secondary', 'ghost', 'danger'] as const).map((v) => (
@@ -195,7 +212,12 @@ export function ButtonPage() {
             `'secondary'`,
             'Visual weight. Use primary once per view.',
           ],
-          ['size', `'sm' | 'md'`, `'md'`, '28px or the 32px standard.'],
+          [
+            'size',
+            `'sm' | 'md' | 'icon'`,
+            `'md'`,
+            '28px, the 32px standard, or a 28px icon-only square (44px under a coarse pointer).',
+          ],
           ['className', 'string', '', 'Merged after the variant classes, so it wins.'],
           [
             '...rest',
@@ -2194,6 +2216,7 @@ export function ModalPage() {
   const [open, setOpen] = useState(false);
   const [scroll, setScroll] = useState(false);
   const [lg, setLg] = useState(false);
+  const [full, setFull] = useState(false);
   return (
     <>
       <Import names="Modal" />
@@ -2289,6 +2312,22 @@ export function ModalPage() {
         </div>
       </Modal>
 
+      <Demo
+        title="Full size, flush body"
+        note="size full fills the viewport less a 12px margin, at a fixed height, and edge to edge with no radius below sm. flush drops the body padding and the body scroll, so one surface (a live view, a canvas, an iframe) can fill the body; the body is a flex column, so give that child flex-1."
+        code={`<Modal open={open} onClose={close} title="Live browser" size="full" flush>
+  <img className="min-h-0 flex-1 object-contain" src={frame} alt="" />
+</Modal>`}
+      >
+        <Button variant="secondary" onClick={() => setFull(true)}>
+          Open full
+        </Button>
+      </Demo>
+
+      <Modal open={full} onClose={() => setFull(false)} title="Live browser" size="full" flush>
+        <img className="min-h-0 flex-1 bg-bg object-contain" src={posterUrl} alt="" />
+      </Modal>
+
       <Props
         rows={[
           ['open', 'boolean', 'required', 'Drives showModal() / close().'],
@@ -2300,7 +2339,18 @@ export function ModalPage() {
           ],
           ['title', 'ReactNode', '', 'Subtitle-sized h2 in the header.'],
           ['children', 'ReactNode', 'required', 'Scrollable body.'],
-          ['size', "'md' | 'lg'", 'md', '38rem wide, or 54rem for lg.'],
+          [
+            'size',
+            "'md' | 'lg' | 'full'",
+            'md',
+            '38rem wide, 54rem for lg, or the viewport less a margin for full (edge to edge below sm).',
+          ],
+          [
+            'flush',
+            'boolean',
+            'false',
+            'No body padding and no body scroll: the body is a flex column its child fills.',
+          ],
           ['className', 'string', '', 'Merged onto the dialog. Keep p-0 for backdrop clicks.'],
         ]}
       />

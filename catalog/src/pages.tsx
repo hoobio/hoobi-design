@@ -184,7 +184,7 @@ export const PAGES: Page[] = [
     id: 'button',
     group: 'Actions',
     title: 'Button',
-    caption: 'Four variants, two sizes. One accent per view.',
+    caption: 'Four variants, two sizes and an icon-only square. One accent per view.',
     render: () => <ButtonPage />,
   },
   {
