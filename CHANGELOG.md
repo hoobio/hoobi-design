@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.72.0](https://github.com/hoobio/hoobi-design/compare/v0.71.1...v0.72.0) (2026-12-19)
+
+
+### Features
+
+* **column-select:** ✨ add detailSize caption for a secondary detail ([b315566](https://github.com/hoobio/hoobi-design/commit/b31556659e57120df15a87c899681366229b48a2))
+
 ## [0.71.1](https://github.com/hoobio/hoobi-design/compare/v0.71.0...v0.71.1) (2026-12-18)
 
 
