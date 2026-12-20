@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.76.0](https://github.com/hoobio/hoobi-design/compare/v0.75.0...v0.76.0) (2026-12-20)
+
+
+### Features
+
+* **textarea:** ✨ add Textarea, the multiline Input ([74c088b](https://github.com/hoobio/hoobi-design/commit/74c088b0d8e34a8ceaecb1b064c8ca788d379165))
+
 ## [0.75.0](https://github.com/hoobio/hoobi-design/compare/v0.74.1...v0.75.0) (2026-12-19)
 
 
