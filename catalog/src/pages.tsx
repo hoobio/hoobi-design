@@ -43,6 +43,7 @@ import {
   DescriptionListPage,
   DividerPage,
   InputPage,
+  TextareaPage,
   MarkdownPage,
   MenuPage,
   ModalPage,
@@ -263,6 +264,13 @@ export const PAGES: Page[] = [
     title: 'Input',
     caption: 'A 32px field with label, hint and error slots.',
     render: () => <InputPage />,
+  },
+  {
+    id: 'textarea',
+    group: 'Inputs',
+    title: 'Textarea',
+    caption: 'Input, multiline: grows with its content, then scrolls.',
+    render: () => <TextareaPage />,
   },
   {
     id: 'rating',

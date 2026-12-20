@@ -82,6 +82,7 @@ export {
   type FlowViewport,
 } from './FlowCanvas.js';
 export { Input, type InputProps } from './Input.js';
+export { Textarea, type TextareaProps } from './Textarea.js';
 export {
   Menu,
   type MenuDividerProps,

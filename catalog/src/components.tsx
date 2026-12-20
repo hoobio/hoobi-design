@@ -50,6 +50,7 @@ import {
   Table,
   type TableSort,
   Tabs,
+  Textarea,
   TimeAxis,
   Timeline,
   Tooltip,
@@ -1747,6 +1748,47 @@ export function InputPage() {
           ],
         ]}
       />
+    </>
+  );
+}
+
+export function TextareaPage() {
+  const [value, setValue] = useState('');
+  return (
+    <>
+      <Import names="Textarea" />
+      <Demo
+        title="Anatomy"
+        note="Same field as Input, multiline: one row at rest, it grows with its content up to 160px and then scrolls. No resize handle."
+        stack
+        code={`<Textarea label="Answer" placeholder="Your answer" />
+
+<Textarea label="Answer" error="Too long." defaultValue="..." />`}
+      >
+        <Textarea label="Answer" placeholder="Your answer" />
+        <Textarea label="Answer" error="Too long." defaultValue={'Line one\nLine two'} />
+      </Demo>
+
+      <Demo
+        title="Controlled"
+        note="Type, then press Enter for a new line: the field grows."
+        stack
+        code={`const [value, setValue] = useState('');
+
+<Textarea label="Notes" value={value} onChange={(e) => setValue(e.target.value)} />`}
+      >
+        <Textarea label="Notes" value={value} onChange={(e) => setValue(e.target.value)} />
+      </Demo>
+
+      <Demo
+        title="States"
+        stack
+        code={`<Textarea label="Disabled" disabled defaultValue="Locked" />
+<Textarea label="Hidden label" hideLabel placeholder="Placeholder only" />`}
+      >
+        <Textarea label="Disabled" disabled defaultValue="Locked" />
+        <Textarea label="Hidden label" hideLabel placeholder="Placeholder only" />
+      </Demo>
     </>
   );
 }
