@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.77.0](https://github.com/hoobio/hoobi-design/compare/v0.76.0...v0.77.0) (2026-12-21)
+
+
+### Features
+
+* **command-palette:** ✨ add CommandPalette, a search-and-jump dialog with an always-open list ([92ad1cd](https://github.com/hoobio/hoobi-design/commit/92ad1cda0dfe4c840ced75847484428185ffd70f))
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#10](https://github.com/hoobio/hoobi-design/issues/10)) ([7386bec](https://github.com/hoobio/hoobi-design/commit/7386bec7523933d95341fcc2597d5e0acfa4a13f))
+
 ## [0.76.0](https://github.com/hoobio/hoobi-design/compare/v0.75.0...v0.76.0) (2026-12-20)
 
 
