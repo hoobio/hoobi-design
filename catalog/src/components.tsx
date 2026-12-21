@@ -17,6 +17,7 @@ import {
   type ColumnSelectOption,
   Combobox,
   type ComboboxOption,
+  CommandPalette,
   ConfirmButton,
   Delta,
   DescriptionList,
@@ -2291,6 +2292,73 @@ export function ComboboxPage() {
           ['empty', 'ReactNode', 'No matches', 'In place of the list when nothing matches.'],
           ['footer', 'ReactNode', '', 'Below the list inside the flyout.'],
           ['className', 'string', '', 'Applied to the wrapper, not the field.'],
+        ]}
+      />
+    </>
+  );
+}
+
+export function CommandPalettePage() {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [picked, setPicked] = useState('');
+  const items = [
+    { value: 'a', label: 'Fix the flaky retry test in the session poller', description: 'claude-session-manager - main', group: 'Open' },
+    { value: 'b', label: 'Overview', group: 'Pages', trailing: 'G O' },
+    { value: 'c', label: 'Accounts', group: 'Pages' },
+    { value: 'd', label: 'New conversation', group: 'Actions', trailing: 'Ctrl+Alt+I' },
+  ].filter((i) => i.label.toLowerCase().includes(query.trim().toLowerCase()));
+  return (
+    <>
+      <Import names="CommandPalette, type CommandPaletteItem" />
+      <Demo
+        title="Go to"
+        note="A Modal with a search field and a listbox that is always open. Focus stays in the field: Up, Down, Home and End move the highlight, Enter selects, Escape closes. The caller filters and ranks the items; the palette draws them, with a heading above each run of the same group. The list has a fixed height so the dialog does not jump while you type."
+        code={`<CommandPalette
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Go to"
+  placeholder="Search"
+  query={query}
+  onQueryChange={setQuery}
+  items={items}
+  onSelect={(value) => { go(value); setOpen(false); }}
+/>`}
+      >
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          Open palette
+        </Button>
+        <span className="text-caption text-text-dim">{picked ? `Picked ${picked}` : 'Nothing picked'}</span>
+      </Demo>
+
+      <CommandPalette
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Go to"
+        placeholder="Search"
+        query={query}
+        onQueryChange={setQuery}
+        items={items}
+        onSelect={(value) => {
+          setPicked(value);
+          setOpen(false);
+        }}
+      />
+
+      <Props
+        rows={[
+          ['open, onClose', 'boolean, () => void', '', 'As Modal.'],
+          ['title', 'string', '', 'The dialog title and the search field name.'],
+          ['query, onQueryChange', 'string, (query) => void', '', 'The search field, controlled.'],
+          [
+            'items',
+            'CommandPaletteItem[]',
+            '',
+            'value, label, optional description, leading, trailing and group. Already filtered and ranked by the caller.',
+          ],
+          ['onSelect', '(value) => void', '', 'Enter on the highlighted item, or a click. The palette does not close itself.'],
+          ['placeholder', 'string', '', 'Search field hint.'],
+          ['empty', 'ReactNode', 'No matches', 'In place of the list when items is empty.'],
         ]}
       />
     </>

@@ -46,6 +46,7 @@ import {
   TextareaPage,
   MarkdownPage,
   MenuPage,
+  CommandPalettePage,
   ModalPage,
   MultiSelectPage,
   NoticePage,
@@ -355,6 +356,13 @@ export const PAGES: Page[] = [
     title: 'Combobox',
     caption: 'A searchable choice of one or several options, filtered as you type.',
     render: () => <ComboboxPage />,
+  },
+  {
+    id: 'command-palette',
+    group: 'Overlays',
+    title: 'CommandPalette',
+    caption: 'A search-and-jump dialog: a field and an always-open list of items.',
+    render: () => <CommandPalettePage />,
   },
   {
     id: 'modal',
