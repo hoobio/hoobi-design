@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.78.0](https://github.com/hoobio/hoobi-design/compare/v0.77.0...v0.78.0) (2026-12-24)
+
+
+### Features
+
+* **markdown:** ✨ fold long code blocks with collapseCode and add ShowMore for long passages ([af3c33d](https://github.com/hoobio/hoobi-design/commit/af3c33d8a43f9a28764716346101e1c59d59a359))
+
 ## [0.77.0](https://github.com/hoobio/hoobi-design/compare/v0.76.0...v0.77.0) (2026-12-21)
 
 
