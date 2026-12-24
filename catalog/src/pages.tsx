@@ -45,6 +45,7 @@ import {
   InputPage,
   TextareaPage,
   MarkdownPage,
+  ShowMorePage,
   MenuPage,
   CommandPalettePage,
   ModalPage,
@@ -454,6 +455,13 @@ export const PAGES: Page[] = [
     title: 'Markdown',
     caption: 'The subset Seerr renders, as React nodes.',
     render: () => <MarkdownPage />,
+  },
+  {
+    id: 'show-more',
+    group: 'Layout',
+    title: 'Show More',
+    caption: 'A long passage behind a preview.',
+    render: () => <ShowMorePage />,
   },
   {
     id: 'description-list',

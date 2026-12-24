@@ -165,3 +165,13 @@ test('inline renders a span with no blocks', () => {
     '<span>Linked to <strong class="font-semibold">X</strong></span>',
   );
 });
+
+test('collapseCode folds only blocks longer than the limit', () => {
+  const out = renderToStaticMarkup(
+    createElement(Markdown, { collapseCode: 2 }, '```lua\na\nb\nc\n```\n\n```\nx\ny\n```\n\n```\n1\n2\n3\n```'),
+  );
+  assert.equal(out.match(/aria-expanded="false"/g)?.length, 2);
+  assert.ok(out.includes('3 lines of lua'));
+  assert.ok(out.includes('3 lines of code'));
+  assert.ok(!out.includes('2 lines of'));
+});

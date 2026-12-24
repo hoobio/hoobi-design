@@ -42,6 +42,7 @@ import {
   RichTooltip,
   Section,
   SegmentedControl,
+  ShowMore,
   Select,
   Sheet,
   Shell,
@@ -5236,6 +5237,67 @@ export function MarkdownPage() {
             'Body inherits the parent size. Caption sets text-caption and scales headings, tables and code blocks with it.',
           ],
           ['className', 'string', '-', 'On the root: a div, or the span when inline.'],
+          [
+            'collapseCode',
+            'number',
+            '-',
+            'Fenced code blocks longer than this many lines fold to one "n lines of lang" row.',
+          ],
+        ]}
+      />
+
+      <Demo
+        title="collapseCode"
+        note="A long block folds to one row that opens it with its copy button. Shorter blocks stay as they are."
+        code={`<Markdown collapseCode={4}>{reply}</Markdown>`}
+      >
+        <div className="w-full max-w-[32rem] rounded-panel bg-surface-raised p-3 text-text">
+          <Markdown size="caption" collapseCode={4}>
+            {LONG_CODE_SAMPLE}
+          </Markdown>
+        </div>
+      </Demo>
+    </>
+  );
+}
+
+const LONG_CODE_SAMPLE = [
+  'The dump from the game:',
+  '',
+  '```lua',
+  ...Array.from({ length: 42 }, (_, i) => `frame[${String(i + 1)}] = { shown = true, alpha = 1 }`),
+  '```',
+  '',
+  '```lua',
+  'print(#frame)',
+  '```',
+].join('\n');
+
+export function ShowMorePage() {
+  return (
+    <>
+      <Import names="ShowMore" />
+      <p className="text-body text-text-dim">
+        A long passage behind a fading preview, with a Show more button. The caller decides what is
+        long enough to wrap; short content is left unwrapped.
+      </p>
+
+      <Demo title="Long reply" code={`<ShowMore><Markdown>{reply}</Markdown></ShowMore>`}>
+        <div className="w-full max-w-[32rem] rounded-panel bg-accent-fill px-3.5 py-2 text-on-accent">
+          <ShowMore>
+            <Markdown size="caption">
+              {Array.from({ length: 30 }, (_, i) => `Line ${String(i + 1)} of a pasted game output`).join('\n')}
+            </Markdown>
+          </ShowMore>
+        </div>
+      </Demo>
+
+      <Props
+        rows={[
+          ['children', 'ReactNode', 'required', 'Rendered in full, clipped until opened.'],
+          ['defaultOpen', 'boolean', 'false', 'Start open.'],
+          ['onOpenChange', '(open: boolean) => void', '-', 'After the button is pressed.'],
+          ['className', 'string', '-', 'On the root.'],
         ]}
       />
     </>

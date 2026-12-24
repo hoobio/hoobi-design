@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cx } from './cx.js';
 import { useCopy } from './copy.js';
-import { CheckIcon, CopyIcon } from './icons.js';
+import { CheckIcon, ChevronIcon, CopyIcon } from './icons.js';
 
 export interface MarkdownProps {
   children: string;
@@ -9,6 +9,8 @@ export interface MarkdownProps {
   inline?: boolean;
   /** Caption sets the text one step smaller and scales headings, tables and code blocks with it. */
   size?: 'body' | 'caption';
+  /** Fenced code blocks longer than this many lines fold to one "n lines of lang" row that opens them. */
+  collapseCode?: number;
   className?: string;
 }
 
@@ -385,7 +387,7 @@ const SIZES = {
     table: 'text-caption',
   },
 };
-type Scale = (typeof SIZES)['body'];
+type Scale = (typeof SIZES)['body'] & { collapseCode?: number | undefined };
 
 function render(nodes: Inline[]): ReactNode[] {
   return nodes.map((node, i) => {
@@ -471,6 +473,40 @@ function CopyCode({ code }: { code: string }) {
   );
 }
 
+function CodeFold({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={cx('min-w-0 rounded-control', CODE_BG_CLASS)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen(!open);
+        }}
+        className="flex min-h-7 w-full items-center gap-1.5 rounded-control border-0 bg-transparent px-2 text-left text-caption-small text-current/70 hover:bg-current/15 hover:text-current pointer-coarse:min-h-9"
+      >
+        <ChevronIcon
+          className={cx(
+            'size-4 shrink-0 transition-transform duration-250 ease-standard motion-reduce:transition-none',
+            open && 'rotate-90',
+          )}
+        />
+        {label}
+      </button>
+      <div
+        className={cx(
+          'grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-333 ease-decelerate motion-reduce:transition-none',
+          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+        )}
+      >
+        <div className="min-h-0 min-w-0 overflow-hidden" inert={!open}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function renderBlock(block: Block, key: number, scale: Scale): ReactNode {
   const renderChild = (child: Block, k: number) => renderBlock(child, k, scale);
   switch (block.tag) {
@@ -484,9 +520,11 @@ function renderBlock(block: Block, key: number, scale: Scale): ReactNode {
         </Tag>
       );
     }
-    case 'code':
-      return (
-        <div key={key} className={cx('min-w-0 rounded-control', CODE_BG_CLASS)}>
+    case 'code': {
+      const count = block.code.split('\n').length;
+      const folds = scale.collapseCode !== undefined && count > scale.collapseCode;
+      const full = (
+        <div key={key} className={cx('min-w-0 rounded-control', !folds && CODE_BG_CLASS)}>
           <div className="flex items-center justify-between gap-2 pt-1 pr-1 pl-3">
             <span className="font-mono text-caption-small text-current/70">{block.lang}</span>
             <CopyCode code={block.code} />
@@ -501,6 +539,13 @@ function renderBlock(block: Block, key: number, scale: Scale): ReactNode {
           </pre>
         </div>
       );
+      if (!folds) return full;
+      return (
+        <CodeFold key={key} label={`${String(count)} lines of ${block.lang || 'code'}`}>
+          {full}
+        </CodeFold>
+      );
+    }
     case 'hr':
       return <hr key={key} className="border-current/30" />;
     case 'quote':
@@ -576,9 +621,15 @@ function renderBlock(block: Block, key: number, scale: Scale): ReactNode {
  * new tab and only http, https and mailto destinations are linked. Colour inherits from the
  * parent, and so does size unless `size` is caption.
  */
-export function Markdown({ children, inline = false, size = 'body', className }: MarkdownProps) {
+export function Markdown({
+  children,
+  inline = false,
+  size = 'body',
+  collapseCode,
+  className,
+}: MarkdownProps) {
   const blocks = parse(children.split(/\r?\n/));
-  const scale = SIZES[size];
+  const scale: Scale = { ...SIZES[size], collapseCode };
   if (inline) {
     return (
       <span className={cx(scale.root, className) || undefined}>{lines(blocks.flatMap(plain))}</span>

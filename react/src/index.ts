@@ -92,6 +92,7 @@ export {
   type MenuSubProps,
 } from './Menu.js';
 export { Markdown, type MarkdownProps } from './Markdown.js';
+export { ShowMore, type ShowMoreProps } from './ShowMore.js';
 export { Modal, type ModalProps } from './Modal.js';
 export {
   CommandPalette,
