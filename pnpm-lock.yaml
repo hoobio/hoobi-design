@@ -235,8 +235,8 @@ importers:
   react:
     devDependencies:
       '@fontsource-variable/hanken-grotesk':
-        specifier: 6.0.0
-        version: 6.0.0
+        specifier: 6.0.1
+        version: 6.0.1
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
@@ -258,8 +258,8 @@ importers:
 
 packages:
 
-  '@fontsource-variable/hanken-grotesk@6.0.0':
-    resolution: {integrity: sha512-sVO95FnG5UXGia0PJbsV6Gcu5UDbvlSMWw9kBfS2QLZinXQUIdTikhVhK9xZMR7yU61C+nTSFd62bDMJvKbYQg==}
+  '@fontsource-variable/hanken-grotesk@6.0.1':
+    resolution: {integrity: sha512-UEqBEkKoF7NM4wkTRtBJYsZAXkqSqa38mwwrQ0dY69eccSXn4m52SxEp7fPezRdn1u93+sv7DgLQHWBJQClyEg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -865,7 +865,7 @@ packages:
 
 snapshots:
 
-  '@fontsource-variable/hanken-grotesk@6.0.0': {}
+  '@fontsource-variable/hanken-grotesk@6.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
